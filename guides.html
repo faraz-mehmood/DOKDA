@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guides &ndash; DOKDA Darmstadt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#085573" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DOKDA" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    /* ── Guides page styles ─────────────────────────────── */
+    .guides-intro {
+      max-width: 760px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.25rem;
+      text-align: center;
+    }
+    .guides-intro .series-label {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--blue), var(--blue-deeper));
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .guides-intro h2 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
+      color: var(--blue-deeper);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+    .guides-intro p {
+      color: #444;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .guide-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 2.5rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .guide-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ── Roadmap strip ──────────────────────────────────── */
+    .roadmap-section {
+      background: linear-gradient(135deg, var(--blue-deeper), #0a7aab);
+      color: white;
+      padding: 2.5rem 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .roadmap-section h3 {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .roadmap-section .sub {
+      text-align: center;
+      font-size: 0.88rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.85rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .roadmap-item {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .roadmap-item:hover { background: rgba(255,255,255,0.2); }
+    .roadmap-item .step-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.7;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+    .roadmap-item .step-icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .roadmap-item .step-name { font-size: 0.8rem; font-weight: 600; line-height: 1.3; }
+
+    /* ── Step sections ──────────────────────────────────── */
+    .steps-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+    .steps-wrapper h3 {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--blue-deeper);
+      margin-bottom: 2rem;
+    }
+    .step-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(8,85,115,0.08);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(26,171,220,0.15);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .step-header:hover { background: #f3fafd; }
+    .step-num-badge {
+      background: linear-gradient(135deg, var(--blue), var(--blue-deeper));
+      color: white;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .step-title {
+      flex: 1;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue-deeper);
+    }
+    .step-toggle {
+      color: var(--blue);
+      font-size: 1.3rem;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .step-card.open .step-toggle { transform: rotate(180deg); }
+    .step-body {
+      display: none;
+      padding: 0 1.25rem 1.4rem;
+      border-top: 1px solid rgba(26,171,220,0.1);
+    }
+    .step-card.open .step-body { display: block; }
+    .step-body p { color: #444; font-size: 0.93rem; line-height: 1.65; margin-top: 1rem; }
+    .step-body ul { margin: 0.75rem 0 0.75rem 1.25rem; color: #444; font-size: 0.93rem; line-height: 1.8; }
+    .info-box {
+      background: #f3fafd;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      padding: 0.75rem 1rem;
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    .info-box strong { color: var(--blue-deeper); }
+    .tip-box {
+      background: #f0fdf4;
+      border-left: 3px solid var(--green);
+      border-radius: 0 10px 10px 0;
+      padding: 0.75rem 1rem;
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    .tip-box strong { color: #1a7a2a; }
+
+    /* ── Contacts section ───────────────────────────────── */
+    .contacts-section {
+      background: #f3fafd;
+      padding: 3rem 1.25rem;
+    }
+    .contacts-section h3 {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--blue-deeper);
+      margin-bottom: 0.4rem;
+    }
+    .contacts-section .sub {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 820px;
+      margin: 0 auto 2.5rem;
+    }
+    .contact-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(8,85,115,0.07);
+      border: 1px solid rgba(26,171,220,0.12);
+    }
+    .contact-card .c-name {
+      font-weight: 700;
+      color: var(--blue-deeper);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+    .contact-card .c-phone {
+      font-size: 0.9rem;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.85rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .emergency-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.1rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 2px solid #fce8e8;
+    }
+    .emergency-card .e-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #c0392b;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .emergency-card .e-label { font-size: 0.82rem; color: #555; line-height: 1.4; }
+    .emergency-title {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #c0392b;
+      margin: 2rem auto 1rem;
+      max-width: 820px;
+    }
+
+    /* ── Support section ────────────────────────────────── */
+    .support-section {
+      max-width: 820px;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+    }
+    .support-section h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--blue-deeper);
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+    .support-section .sub {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .support-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 14px rgba(8,85,115,0.07);
+      border: 1px solid rgba(26,171,220,0.12);
+    }
+    .support-card .s-icon { font-size: 1.75rem; margin-bottom: 0.6rem; }
+    .support-card .s-title { font-weight: 700; color: var(--blue-deeper); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .support-card p { font-size: 0.87rem; color: #555; line-height: 1.6; margin: 0; }
+
+    /* ── Events table section ───────────────────────────── */
+    .events-table-section {
+      background: linear-gradient(135deg, var(--blue-deeper), #0a7aab);
+      padding: 3rem 1.25rem;
+      color: white;
+    }
+    .events-table-section h3 {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .events-table-section .sub {
+      text-align: center;
+      font-size: 0.88rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+    .events-table-wrap { max-width: 820px; margin: 0 auto; overflow-x: auto; }
+    .events-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .events-tbl th {
+      background: rgba(255,255,255,0.15);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .events-tbl td {
+      padding: 0.7rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .events-tbl tr:hover td { background: rgba(255,255,255,0.06); }
+
+    /* ── Join CTA ───────────────────────────────────────── */
+    .join-cta {
+      text-align: center;
+      padding: 3rem 1.25rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .join-cta h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--blue-deeper);
+      margin-bottom: 0.6rem;
+    }
+    .join-cta p { color: #555; margin-bottom: 1.5rem; line-height: 1.6; }
+    .join-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+    .btn-whatsapp:hover { opacity: 0.88; }
+    .btn-insta {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+    .btn-insta:hover { opacity: 0.88; }
+
+    /* ── Guides index (future guides) ───────────────────── */
+    .guides-index {
+      max-width: 820px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .guides-index h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--blue-deeper);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .guide-card {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: white;
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 14px rgba(8,85,115,0.08);
+      border: 1px solid rgba(26,171,220,0.15);
+      margin-bottom: 1rem;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .guide-card:hover { box-shadow: 0 6px 24px rgba(8,85,115,0.14); transform: translateY(-2px); }
+    .guide-card.coming-soon { opacity: 0.5; cursor: default; pointer-events: none; }
+    .guide-num {
+      background: linear-gradient(135deg, var(--blue), var(--blue-deeper));
+      color: white;
+      border-radius: 12px;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .guide-info { flex: 1; }
+    .guide-info .g-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.2rem;
+    }
+    .guide-info .g-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--blue-deeper);
+      margin-bottom: 0.2rem;
+    }
+    .guide-info .g-desc { font-size: 0.85rem; color: #666; }
+    .guide-arrow { color: var(--blue); font-size: 1.3rem; flex-shrink: 0; }
+    .coming-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #eee;
+      color: #888;
+      border-radius: 20px;
+      padding: 0.2rem 0.6rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- PWA Install Banner -->
+  <div id="install-banner" style="display:none;position:sticky;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#085573,#0a6d99);color:white;padding:0.75rem 1rem;box-shadow:0 4px 20px rgba(0,0,0,0.3);align-items:center;gap:0.85rem;width:100%;">
+    <img src="logo.png" alt="DOKDA" style="height:34px;filter:brightness(0) invert(1);flex-shrink:0;" />
+    <div style="flex:1;min-width:0;">
+      <div style="font-weight:700;font-size:0.9rem;line-height:1.2;">Install DOKDA App</div>
+      <div id="install-sub" style="font-size:0.73rem;color:rgba(255,255,255,0.75);margin-top:1px;">Get prayer times, events &amp; notifications</div>
+    </div>
+    <button id="install-btn" style="background:linear-gradient(135deg,#39B54A,#2A8638);color:white;border:none;border-radius:8px;padding:0.45rem 0.9rem;font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;flex-shrink:0;">Install</button>
+    <button id="install-dismiss" style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.4rem;cursor:pointer;padding:0 0.1rem;line-height:1;flex-shrink:0;">&times;</button>
+</div>
+
+  <!-- iOS Install Guide Modal -->
+  <div id="ios-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.6);align-items:flex-end;justify-content:center;">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:1.75rem 1.5rem 2rem;width:100%;max-width:480px;position:relative;">
+      <button onclick="document.getElementById('ios-modal').style.display='none'" style="position:absolute;top:1rem;right:1rem;background:#eee;border:none;border-radius:50%;width:30px;height:30px;font-size:1.1rem;cursor:pointer;line-height:30px;text-align:center;">&times;</button>
+      <div style="font-weight:800;font-size:1.1rem;color:#085573;margin-bottom:0.5rem;text-align:center;">Add DOKDA to Your Home Screen</div><div style="font-size:0.8rem;color:#b83232;background:#fff3f3;border-radius:8px;padding:0.5rem 0.75rem;margin-bottom:1rem;text-align:center;">&#9888; This only works in <strong>Safari</strong>. If you are in Chrome or WhatsApp, copy the link and open it in Safari first.</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="display:flex;align-items:center;gap:1rem;background:#f3fafd;border-radius:12px;padding:0.9rem 1rem;">
+          <div style="background:#085573;color:white;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:1rem;">1</div>
+          <div style="font-size:0.92rem;color:#1a1a1a;">Tap the <strong>Share</strong> button <svg style="width:18px;height:18px;vertical-align:middle;" viewBox="0 0 24 24" fill="none" stroke="#085573" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> at the bottom of your Safari screen</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;background:#f3fafd;border-radius:12px;padding:0.9rem 1rem;">
+          <div style="background:#085573;color:white;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:1rem;">2</div>
+          <div style="font-size:0.92rem;color:#1a1a1a;">Scroll down and tap <strong>"Add to Home Screen"</strong></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;background:#f3fafd;border-radius:12px;padding:0.9rem 1rem;">
+          <div style="background:#39B54A;color:white;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:1rem;">3</div>
+          <div style="font-size:0.92rem;color:#1a1a1a;">Tap <strong>"Add"</strong> &mdash; DOKDA appears on your home screen!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="DOKDA Logo" />
+      <div class="nav-logo-text">
+        <span class="logo-name">DOKDA</span>
+        <span class="logo-sub">Deutsch Orientalischer Kulturverein<br>Darmstadt</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="guides.html" class="active">Guides</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="donate.html" class="btn-donate-nav">Donate</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <h1>DOKDA Guides</h1>
+    <p>Community workshops &amp; resources for new students in Darmstadt</p>
+    <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+  </div>
+
+  <!-- Guide index / series listing -->
+  <div class="guides-index" style="margin-top:2.5rem;">
+    <h3>Workshop Series</h3>
+    <a href="#guide-01" class="guide-card">
+      <div class="guide-num">01</div>
+      <div class="guide-info">
+        <div class="g-label">Workshop Series &middot; Guide 01</div>
+        <div class="g-title">First Steps in Germany</div>
+        <div class="g-desc">Housing, health insurance, registration, banking, visa, language and more &mdash; everything you need when you first arrive in Darmstadt.</div>
+      </div>
+      <div class="guide-arrow">&#8595;</div>
+    </a>
+    <div class="guide-card coming-soon">
+      <div class="guide-num" style="background:linear-gradient(135deg,#aaa,#888);">02</div>
+      <div class="guide-info">
+        <div class="g-label">Workshop Series &middot; Guide 02</div>
+        <div class="g-title">University Life in Darmstadt</div>
+        <div class="g-desc">Navigating TU Darmstadt, h_da, course selection, exams and student support.</div>
+      </div>
+      <div class="coming-badge">Coming Soon</div>
+    </div>
+    <div class="guide-card coming-soon">
+      <div class="guide-num" style="background:linear-gradient(135deg,#aaa,#888);">03</div>
+      <div class="guide-info">
+        <div class="g-label">Workshop Series &middot; Guide 03</div>
+        <div class="g-title">Working &amp; Finances in Germany</div>
+        <div class="g-desc">Part-time work rules, taxes, stipends, Jobcenter and managing your finances as a student.</div>
+      </div>
+      <div class="coming-badge">Coming Soon</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ GUIDE 01 ═══════════════════ -->
+  <div id="guide-01">
+
+    <!-- Intro -->
+    <div class="guides-intro">
+      <div class="series-label">Workshop Series &middot; Guide 01</div>
+      <h2>First Steps in Germany</h2>
+      <p>Welcome to the DOKDA family! This guide was prepared for new students arriving in Darmstadt and surrounding areas. It walks you through every official step you need to take when you first arrive in Germany, so you can settle in quickly and confidently.</p>
+      <div class="guide-meta">
+        <span>&#128100; By Hasan Mustafa</span>
+        <span>&#128197; November 2026</span>
+        <span>&#128205; Darmstadt &amp; surrounding area</span>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="roadmap-section">
+      <h3>Your 10-Step Roadmap</h3>
+      <div class="sub">Follow these steps in order after you arrive in Germany</div>
+      <div class="roadmap-grid">
+        <div class="roadmap-item">
+          <div class="step-num">Step 01</div>
+          <div class="step-icon">&#127968;</div>
+          <div class="step-name">Find a Room</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 02</div>
+          <div class="step-icon">&#127973;</div>
+          <div class="step-name">Health Insurance</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 03</div>
+          <div class="step-icon">&#127979;</div>
+          <div class="step-name">University Enrolment</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 04</div>
+          <div class="step-icon">&#127968;</div>
+          <div class="step-name">City Registration</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 05</div>
+          <div class="step-icon">&#127981;</div>
+          <div class="step-name">Bank Account</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 06</div>
+          <div class="step-icon">&#128196;</div>
+          <div class="step-name">Visa Extension</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 07</div>
+          <div class="step-icon">&#127467;&#127465;</div>
+          <div class="step-name">German Course</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 08</div>
+          <div class="step-icon">&#128250;</div>
+          <div class="step-name">Radio Tax</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 09</div>
+          <div class="step-icon">&#128138;</div>
+          <div class="step-name">Family Doctor</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="step-num">Step 10</div>
+          <div class="step-icon">&#128188;</div>
+          <div class="step-name">Job Documents</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step details -->
+    <div class="steps-wrapper">
+      <h3>Detailed Steps</h3>
+
+      <!-- Step 01 -->
+      <div class="step-card open">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">01</div>
+          <div class="step-title">Finding a Room / Accommodation</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p>Finding a place to live is your very first priority. You have two main options in Darmstadt:</p>
+          <ul>
+            <li><strong>Studierendenwerk Darmstadt dormitories</strong> &mdash; The most affordable option for students. Apply as early as possible as waiting lists can be long.</li>
+            <li><strong>WG (Wohngemeinschaft) &mdash; Shared flat</strong> &mdash; You rent a room in a shared apartment. Good platforms to search: WG-Gesucht.de, Immobilienscout24.de, Facebook groups for Darmstadt students.</li>
+          </ul>
+          <div class="info-box">
+            <strong>Understand your rental contract:</strong><br>
+            &bull; <strong>Warm rent (Warmmiete)</strong> = rent + utilities (heating, water). This is what you usually pay in total.<br>
+            &bull; <strong>Cold rent (Kaltmiete)</strong> = rent only, without utilities. Additional costs are added on top.<br>
+            &bull; Always read the contract carefully and check the notice period (K&uuml;ndigungsfrist), usually 3 months.
+          </div>
+          <div class="tip-box">
+            <strong>&#128161; DOKDA Tip:</strong> Contact DOKDA if you are struggling to find accommodation. We may be able to connect you with community members who can help or temporarily host you.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 02 -->
+      <div class="step-card">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">02</div>
+          <div class="step-title">Health Insurance (Krankenversicherung)</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p>Health insurance is mandatory in Germany before you can enrol at university. You must have it from your first day in the country.</p>
+          <ul>
+            <li>Cost is roughly <strong>&euro;140&ndash;160 per month</strong> for students under 30</li>
+            <li>Main statutory (public) insurers: <strong>TK (Techniker Krankenkasse)</strong>, <strong>AOK</strong>, <strong>Barmer</strong></li>
+          </ul>
+          <div class="info-box">
+            <strong>Statutory (public) vs Private insurance:</strong><br>
+            &bull; <strong>Statutory (gesetzlich)</strong> &mdash; Strongly recommended for students. Covers doctor visits, hospital stays, prescriptions. Straightforward and accepted everywhere.<br>
+            &bull; <strong>Private (privat)</strong> &mdash; May be cheaper initially but can become very expensive. Only suitable in certain situations and harder to switch back from.
+          </div>
+          <div class="tip-box">
+            <strong>&#128161; Tip:</strong> TK is very popular among international students and has good English-language support. Register with them online before you arrive if possible.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 03 & 04 -->
+      <div class="step-card">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">03&ndash;04</div>
+          <div class="step-title">University Enrolment &amp; City Registration</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Step 03 &mdash; University Enrolment (Immatrikulation)</strong></p>
+          <p>Once you have health insurance, complete your university enrolment. You will receive your student ID, which is used as a public transport pass in Hessen (semester ticket).</p>
+          <p><strong>Step 04 &mdash; City Registration (Anmeldung)</strong></p>
+          <p>You must register your address with the city of Darmstadt within two weeks of moving in. This is called the <strong>Anmeldung</strong>. Take your rental contract and passport to the B&uuml;rgerzentrum (citizen centre).</p>
+          <div class="info-box">
+            <strong>What you get after Anmeldung:</strong><br>
+            &bull; <strong>Meldebescheinigung</strong> &mdash; Your official registration certificate. Keep many copies &mdash; it is needed for almost everything (bank account, visa, university).<br>
+            &bull; <strong>Steuer-ID (Tax Identification Number)</strong> &mdash; Will be sent by post to your registered address within 2&ndash;4 weeks. You need it to work part-time.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 05 & 06 -->
+      <div class="step-card">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">05&ndash;06</div>
+          <div class="step-title">Bank Account &amp; Visa Extension</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Step 05 &mdash; Bank Account</strong></p>
+          <p>Open a German bank account as soon as possible. You need it to pay rent, receive a stipend or salary, and for most online transactions. Popular options for students:</p>
+          <ul>
+            <li><strong>DKB</strong> (Deutsche Kreditbank) &mdash; Free account, good English support, free Visa card</li>
+            <li><strong>N26</strong> &mdash; Fully online, quick to open, app-based</li>
+            <li><strong>Sparkasse Darmstadt</strong> &mdash; Local bank with branches in city centre</li>
+          </ul>
+          <p><strong>Step 06 &mdash; Visa Extension (ABH &mdash; Ausl&auml;nderbeh&ouml;rde)</strong></p>
+          <p>Book an appointment at the <strong>Ausl&auml;nderbeh&ouml;rde (ABH)</strong> &mdash; the foreigners registration office &mdash; to extend your student visa before it expires. Book as early as possible as appointments fill up quickly.</p>
+          <div class="tip-box">
+            <strong>&#128161; Tip:</strong> Book your ABH appointment the moment you arrive. Waiting times can be weeks or months. Having a Fiktionsbescheinigung (interim certificate) allows you to stay legally while waiting.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 07 -->
+      <div class="step-card">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">07</div>
+          <div class="step-title">German Language Course</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p>Learning German will help you in every area of daily life in Darmstadt. Even basic German makes official visits, shopping and meeting neighbours much easier.</p>
+          <ul>
+            <li>&#127979; <strong>TU Darmstadt Language Centre (Sprachenzentrum)</strong> &mdash; Free for TU students. Register early as courses fill quickly.</li>
+            <li>&#127979; <strong>VHS (Volkshochschule Darmstadt)</strong> &mdash; The city adult education centre. Affordable courses for all levels.</li>
+            <li>&#127979; <strong>Studio Mondiale</strong> &mdash; Private language school, often considered one of the best in Darmstadt. Paid but high quality.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>&#128161; Tip:</strong> Even A1/A2 level German helps enormously with bureaucracy. Many offices will also accept English.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 08 & 09 -->
+      <div class="step-card">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">08&ndash;09</div>
+          <div class="step-title">Radio Tax &amp; Family Doctor</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Step 08 &mdash; Radio Tax (Rundfunkbeitrag)</strong></p>
+          <p>Every household in Germany must pay a broadcasting fee of <strong>&euro;18.36 per month</strong> (Rundfunkbeitrag). It is not optional. After registering your address, you will receive a letter. Register at <a href="https://www.rundfunkbeitrag.de" target="_blank" rel="noopener">rundfunkbeitrag.de</a>.</p>
+          <div class="info-box">
+            <strong>Sharing with flatmates:</strong> If you live in a shared flat (WG), only one person per household needs to pay. Split it among yourselves.
+          </div>
+          <p style="margin-top:1rem;"><strong>Step 09 &mdash; Register with a Family Doctor (Hausarzt)</strong></p>
+          <p>Register with a local GP (Hausarzt) soon after arriving. For non-emergency medical care, your Hausarzt is the first point of contact and can refer you to specialists.</p>
+          <div class="info-box">
+            <strong>Medical emergency numbers:</strong><br>
+            &bull; <strong>116 117</strong> &mdash; &Auml;rztlicher Bereitschaftsdienst (non-emergency out-of-hours doctor)<br>
+            &bull; <strong>112</strong> &mdash; Emergency ambulance
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 10 -->
+      <div class="step-card">
+        <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+          <div class="step-num-badge">10</div>
+          <div class="step-title">Part-Time Work Documents</div>
+          <div class="step-toggle">&#8964;</div>
+        </div>
+        <div class="step-body">
+          <p>As a student you can work up to <strong>20 hours per week</strong> during semester and full-time during semester breaks. To start working you will need:</p>
+          <ul>
+            <li><strong>Steuer-ID</strong> (Tax ID) &mdash; received by post after Anmeldung</li>
+            <li><strong>Sozialversicherungsnummer</strong> (Social security number) &mdash; issued by your health insurer, ask them for it</li>
+            <li><strong>Current enrolment certificate</strong> (Immatrikulationsbescheinigung) &mdash; download from your university portal</li>
+            <li><strong>Bank account details</strong> (IBAN)</li>
+            <li><strong>Health insurance certificate</strong></li>
+            <li><strong>Valid visa / residence permit</strong></li>
+            <li><strong>Hygiene certificate</strong> (Gesundheitszeugnis) &mdash; only required if working in food service</li>
+          </ul>
+          <div class="tip-box">
+            <strong>&#128161; Tip:</strong> Keep digital and physical copies of all these documents together in one folder for easy access.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps-wrapper -->
+  </div><!-- /guide-01 -->
+
+  <!-- DOKDA Support -->
+  <div class="support-section">
+    <h3>How DOKDA Supports You</h3>
+    <div class="sub">Our community is here for you beyond the official paperwork</div>
+    <div class="support-grid">
+      <div class="support-card reveal">
+        <div class="s-icon">&#129504;</div>
+        <div class="s-title">Mental Health &amp; Wellbeing</div>
+        <p>Feeling overwhelmed? Talk to community members who have been through the same journey. We offer a safe space and listening ear.</p>
+      </div>
+      <div class="support-card reveal">
+        <div class="s-icon">&#128116;</div>
+        <div class="s-title">Help for Seniors &amp; Families</div>
+        <p>DOKDA supports not only students but also older community members and families who need guidance navigating German systems.</p>
+      </div>
+      <div class="support-card reveal">
+        <div class="s-icon">&#128188;</div>
+        <div class="s-title">Career &amp; Job Support</div>
+        <p>Advice on job searching, writing applications, and understanding your rights as a student worker in Germany.</p>
+      </div>
+      <div class="support-card reveal">
+        <div class="s-icon">&#128176;</div>
+        <div class="s-title">Financial Guidance</div>
+        <p>Information about BAf&ouml;G, scholarships, stipends and emergency funds available to students in Darmstadt.</p>
+      </div>
+      <div class="support-card reveal">
+        <div class="s-icon">&#127979;</div>
+        <div class="s-title">Academic Support</div>
+        <p>Connecting you with other students in your field, study groups, and guidance when you face academic difficulties.</p>
+      </div>
+      <div class="support-card reveal">
+        <div class="s-icon">&#128101;</div>
+        <div class="s-title">Community &amp; Brotherhood</div>
+        <p>Regular events, Jumu&apos;ah prayers, Quran circles and social gatherings so you always feel part of a family.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacts -->
+  <div class="contacts-section">
+    <h3>DOKDA Emergency Contacts</h3>
+    <div class="sub">Save these numbers &mdash; reach out any time you need help</div>
+    <div class="contacts-grid">
+      <div class="contact-card">
+        <div class="c-name">Majid Hussain</div>
+        <div class="c-phone">&#128222; 0177 2526592</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Faraz Amjad</div>
+        <div class="c-phone">&#128222; 0157 86799983</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Jahid Akhtar</div>
+        <div class="c-phone">&#128222; 0177 9000253</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Faraz Mehmood</div>
+        <div class="c-phone">&#128222; 0176 36316801</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Ashraf Qureshi</div>
+        <div class="c-phone">&#128222; 0157 58737011</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Hasan Mustafa</div>
+        <div class="c-phone">&#128222; 01575 385554</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Osama Anwar</div>
+        <div class="c-phone">&#128222; 0176 66251995</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Abdul Rehman</div>
+        <div class="c-phone">&#128222; 01521 4173513</div>
+      </div>
+    </div>
+
+    <div class="emergency-title">&#128680; German Emergency Numbers</div>
+    <div class="emergency-grid">
+      <div class="emergency-card">
+        <span class="e-num">112</span>
+        <div class="e-label">Ambulance / Fire<br>Feuerwehr &amp; Rettungsdienst</div>
+      </div>
+      <div class="emergency-card">
+        <span class="e-num">110</span>
+        <div class="e-label">Police<br>Polizei</div>
+      </div>
+      <div class="emergency-card">
+        <span class="e-num">116&nbsp;117</span>
+        <div class="e-label">Out-of-hours doctor<br>&Auml;rztlicher Bereitschaftsdienst</div>
+      </div>
+      <div class="emergency-card">
+        <span class="e-num">0800&nbsp;111&nbsp;0&nbsp;111</span>
+        <div class="e-label">Telefonseelsorge<br>Crisis &amp; mental health helpline (free, 24/7)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly events table -->
+  <div class="events-table-section">
+    <h3>DOKDA Monthly Events</h3>
+    <div class="sub">What happens at the mosque each month &mdash; all are welcome</div>
+    <div class="events-table-wrap">
+      <table class="events-tbl">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>When</th>
+            <th>Time</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Daily Prayers (5&times;)</td><td>Every day</td><td>Prayer times</td><td>Open to all</td></tr>
+          <tr><td>Jumu&apos;ah (Friday Prayer)</td><td>Every Friday</td><td>13:30</td><td>Khutbah + Salah</td></tr>
+          <tr><td>Student Support Sessions</td><td>Monthly</td><td>TBA</td><td>Guidance for new students</td></tr>
+          <tr><td>Quran Tadabbur Circle</td><td>Monthly</td><td>TBA</td><td>Reflection &amp; study</td></tr>
+          <tr><td>Hiking / Outdoor Activity</td><td>Monthly</td><td>TBA</td><td>Community outing</td></tr>
+          <tr><td>Kids Sessions</td><td>Monthly</td><td>14:00&ndash;16:00</td><td>Islamic education for children</td></tr>
+          <tr><td>Ladies Evening</td><td>2nd &amp; last Sunday</td><td>15:00&ndash;18:00</td><td>Sisters only</td></tr>
+          <tr><td>Bangladeshi Ladies Gathering</td><td>3rd Saturday</td><td>TBA</td><td>Sisters only</td></tr>
+          <tr><td>Bangladeshi Men&apos;s Gathering</td><td>Last Sunday of month</td><td>16:00&ndash;19:00</td><td>Brothers only</td></tr>
+          <tr><td>Workshops</td><td>Monthly</td><td>TBA</td><td>Topics vary</td></tr>
+          <tr><td>Students Meetup</td><td>Monthly</td><td>TBA</td><td>All students welcome</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Join CTA -->
+  <div class="join-cta">
+    <h3>Join the DOKDA Community</h3>
+    <p>Connect with hundreds of Muslim students and families in Darmstadt. Stay up to date with events, workshops and community news.</p>
+    <div class="join-btns">
+      <a href="https://chat.whatsapp.com/dokda" class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://www.instagram.com/dokda_darmstadt" class="btn-insta" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <img src="logo.png" alt="DOKDA" class="footer-logo" />
+        <p>Deutsch Orientalischer Kulturverein Darmstadt e.V.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Masjid-e-Noor<br>Darmstadt, Germany</p>
+        <p><a href="mailto:info@dokda.org">info@dokda.org</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 DOKDA &mdash; Deutsch Orientalischer Kulturverein Darmstadt e.V. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="pwa.js"></script>
+  <script>
+    // Scroll-reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => obs.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
