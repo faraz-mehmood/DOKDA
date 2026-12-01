@@ -18,6 +18,9 @@
 </head>
 <body>
 
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress"></div>
+
   <!-- PWA Install Banner -->
   <div id="install-banner" style="display:none;position:sticky;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#085573,#0a6d99);color:white;padding:0.75rem 1rem;box-shadow:0 4px 20px rgba(0,0,0,0.3);align-items:center;gap:0.85rem;width:100%;">
     <img src="logo.png" alt="DOKDA" style="height:34px;filter:brightness(0) invert(1);flex-shrink:0;" />
@@ -118,6 +121,11 @@
         <div class="prayer-times-row" id="prayer-times-row">
           <div class="pt-loading">Loading prayer times&hellip;</div>
         </div>
+      </div>
+      <div class="next-prayer-banner" id="next-prayer-banner" style="display:none;">
+        <span class="prayer-dot"></span>
+        <span>Next prayer: <strong id="next-prayer-name">--</strong></span>
+        <span class="countdown-timer" id="next-prayer-countdown">--:--</span>
       </div>
       <p class="prayer-note">Times for Darmstadt, Germany &middot; via <a href="https://mawaqit.net/de/m/dokda-darmstadt-64287-germany-1" target="_blank" rel="noopener noreferrer" style="color:var(--blue-dark);font-weight:600;">Mawaqit</a></p>
     </div>
@@ -246,24 +254,81 @@
   </section>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="logo.png" alt="DOKDA" class="footer-logo" />
-        <span>DOKDA</span>
+    <div class="footer-grid">
+      <!-- Brand col -->
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <img src="logo.png" alt="DOKDA" class="footer-logo" />
+          <span>DOKDA</span>
+        </div>
+        <p>Deutsch Orientalischer Kulturverein Darmstadt e.V. — Uniting Muslims of all backgrounds since 2013.</p>
+        <div class="footer-social" style="margin-top:1.1rem;justify-content:flex-start;">
+          <a href="https://www.facebook.com/DokdaDarmstadt" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/dokda.1" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
       </div>
-      <p>Dieburger Str. 10 &middot; 64287 Darmstadt-Nord &middot; Germany</p>
-      <p class="footer-contact"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +49 157 53814555</p>
-      <div class="footer-social">
-        <a href="https://www.facebook.com/DokdaDarmstadt" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/dokda.1" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
+      <!-- Quick links -->
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
       </div>
+      <!-- Today's prayers mini -->
+      <div class="footer-col">
+        <div class="footer-col-title">Today's Prayers</div>
+        <div class="footer-prayer-mini" id="footer-prayers">
+          <div class="fpm-row"><span class="fpm-name">Fajr</span><span class="fpm-time" id="fpm-Fajr">--:--</span></div>
+          <div class="fpm-row"><span class="fpm-name">Dhuhr</span><span class="fpm-time" id="fpm-Dhuhr">--:--</span></div>
+          <div class="fpm-row"><span class="fpm-name">Asr</span><span class="fpm-time" id="fpm-Asr">--:--</span></div>
+          <div class="fpm-row"><span class="fpm-name">Maghrib</span><span class="fpm-time" id="fpm-Maghrib">--:--</span></div>
+          <div class="fpm-row"><span class="fpm-name">Isha</span><span class="fpm-time" id="fpm-Isha">--:--</span></div>
+        </div>
+      </div>
+      <!-- Contact/visit -->
+      <div class="footer-col">
+        <div class="footer-col-title">Visit Us</div>
+        <ul class="footer-links">
+          <li><a href="https://maps.google.com/?q=Dieburger+Str.+10,+64287+Darmstadt" target="_blank" rel="noopener noreferrer">
+            <svg style="width:14px;height:14px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Dieburger Str. 10, Darmstadt</a></li>
+          <li><a href="tel:+4915753814555">
+            <svg style="width:14px;height:14px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +49 157 53814555</a></li>
+          <li><a href="https://mawaqit.net/de/m/dokda-darmstadt-64287-germany-1" target="_blank" rel="noopener noreferrer">Prayer times on Mawaqit</a></li>
+          <li><a href="https://forms.gle/KEttbPnV1sTEhq9M9" target="_blank" rel="noopener noreferrer">Become a Member</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
       <p class="footer-copy">&copy; <span id="year"></span> DOKDA e.V. &middot; All rights reserved</p>
+      <p style="font-size:0.72rem;color:rgba(255,255,255,0.22);margin:0;">Dieburger Str. 10 &middot; 64287 Darmstadt</p>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/4915753814555" class="wa-fab" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DOKDA">
+    <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.448.635 4.746 1.748 6.746L2 30l7.47-1.715A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm7.07 19.07c-.295.83-1.46 1.52-2.395 1.72-.638.135-1.47.243-4.273-.918-3.59-1.47-5.908-5.1-6.09-5.332-.175-.232-1.47-1.96-1.47-3.74 0-1.78.932-2.655 1.263-3.013.295-.32.78-.467 1.246-.467.15 0 .285.008.407.015.357.015.537.036.773.598.295.7 1.015 2.48 1.1 2.66.087.18.175.418.052.65-.115.24-.218.347-.398.555-.18.208-.35.368-.53.593-.163.198-.347.41-.143.767.204.35.908 1.493 1.948 2.418 1.342 1.195 2.455 1.572 2.845 1.74.39.168.618.14.847-.082.236-.228.996-1.163 1.26-1.562.257-.398.517-.332.872-.2.357.135 2.267 1.07 2.657 1.265.39.198.648.293.743.457.093.168.093.967-.202 1.797z"/>
+    </svg>
+  </a>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -424,6 +489,72 @@
         el.style.filter = 'drop-shadow(0 2px 8px rgba(57,181,74,0.3))';
       });
     });
+
+    // Scroll progress bar
+    const scrollBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      scrollBar.style.width = Math.min(pct, 100) + '%';
+    }, { passive: true });
+
+    // Scroll to top button
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 320);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Next prayer countdown
+    (function() {
+      const banner = document.getElementById('next-prayer-banner');
+      const nameEl = document.getElementById('next-prayer-name');
+      const timerEl = document.getElementById('next-prayer-countdown');
+      const prayers2 = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+      const m2 = now.getMonth(), d2 = now.getDate();
+      const dayData2 = MAWAQIT_CAL[m2] && MAWAQIT_CAL[m2][String(d2)];
+      if (!dayData2) return;
+      const [fajr2,,dhuhr2,asr2,maghrib2,isha2] = dayData2;
+      const timings2 = { Fajr: fajr2, Dhuhr: dhuhr2, Asr: asr2, Maghrib: maghrib2, Isha: isha2 };
+      function getNextPrayer() {
+        const t = new Date();
+        const nowM = t.getHours()*60 + t.getMinutes();
+        for (const p of prayers2) {
+          const [h,mn] = timings2[p].split(':').map(Number);
+          if (h*60+mn > nowM) return { name: p, h, mn };
+        }
+        return null;
+      }
+      function tick() {
+        const next = getNextPrayer();
+        if (!next) { banner.style.display = 'none'; return; }
+        const t = new Date();
+        let diff = (next.h*60+next.mn)*60 - (t.getHours()*3600 + t.getMinutes()*60 + t.getSeconds());
+        if (diff <= 0) { banner.style.display = 'none'; return; }
+        const hh = Math.floor(diff/3600);
+        diff %= 3600;
+        const mm = Math.floor(diff/60);
+        const ss = diff % 60;
+        nameEl.textContent = next.name;
+        timerEl.textContent = (hh > 0 ? hh + ':' : '') + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+        banner.style.display = 'flex';
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Footer prayer times mini
+      prayers2.forEach(p => {
+        const el = document.getElementById('fpm-' + p);
+        if (!el) return;
+        const [h,mn] = timings2[p].split(':').map(Number);
+        const fmt = `${h%12||12}:${String(mn).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
+        el.textContent = fmt;
+        const nowM = now.getHours()*60 + now.getMinutes();
+        const next2 = getNextPrayer();
+        if (next2 && next2.name === p) el.classList.add('active');
+      });
+    })();
   </script>
 </body>
 </html>
