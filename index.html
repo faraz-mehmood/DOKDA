@@ -397,6 +397,33 @@
       });
     }, { threshold: 0.5 });
     document.querySelectorAll('.counters-section').forEach(el => counterObserver.observe(el));
+
+    // 3D card tilt on mouse move
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.classList.add('tilting');
+        card.style.transform = `perspective(600px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-8px) scale(1.02)`;
+        card.style.boxShadow = `${-x * 12}px ${-y * 12}px 40px rgba(8,85,115,0.18)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('tilting');
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      });
+    });
+
+    // Cursor glow on counter numbers
+    document.querySelectorAll('.counter-num').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        el.style.filter = 'drop-shadow(0 0 16px rgba(57,181,74,0.6))';
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.filter = 'drop-shadow(0 2px 8px rgba(57,181,74,0.3))';
+      });
+    });
   </script>
 </body>
 </html>
