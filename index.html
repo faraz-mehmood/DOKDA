@@ -1,609 +1,401 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<!-- DOKDA redesign — tasteskill place: nav-split, footer-visit, surface-pairs, block buttons, dots mark -->
+<html lang="en" data-type="place" data-radius="sharp" data-ground="sand" data-buttons="block" data-motion>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOKDA – Deutsch Orientalischer Kulturverein Darmstadt</title>
-  <meta name="description" content="DOKDA – Deutsch Orientalischer Kulturverein Darmstadt e.V. Uniting Muslims of all backgrounds in Darmstadt, Germany. Prayer times, events, and community." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DOKDA: Muslim community centre in Darmstadt</title>
+<meta name="description" content="Deutsch Orientalischer Kulturverein Darmstadt e.V. Daily prayer, Friday Jumu'ah, Eid celebrations and community events in Bessungen.">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dokda.org/">
+<meta property="og:title" content="DOKDA: Muslim community centre in Darmstadt">
+<meta property="og:description" content="Daily prayer, Friday Jumu'ah, Eid celebrations and community events in Bessungen, Darmstadt.">
+<meta property="og:image" content="https://dokda.org/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-512.png">
+<meta name="theme-color" content="#f3fafd">
+<link rel="canonical" href="https://dokda.org/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"DOKDA","url":"https://dokda.org","logo":"https://dokda.org/icon-512.png","address":{"@type":"PostalAddress","streetAddress":"Dieburger Str.","addressLocality":"Darmstadt","addressRegion":"Bessungen","addressCountry":"DE"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f3fafd; --p-surface: #ddeef6; --p-ink: #0d1a1f; --p-muted: #3d6070;
+  --p-accent: #085573; --p-accent-ink: #ffffff; --p-action: #085573; --p-action-ink: #ffffff;
+  --p-inv-bg: #031e2b; --p-inv-surface: #042d3f; --p-inv-ink: #f3fafd; --p-inv-muted: #8bb8ca;
+  --p-inv-accent: #1aabdc; --p-inv-accent-ink: #031e2b; --p-inv-action: #f3fafd; --p-inv-action-ink: #031e2b;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --display-weight: 700; --display-tracking: -0.02em;
+  --r-lg: 0; --r-md: 0; --r-sm: 2px; --r-btn: 2px;
+}
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="icon-512.png" />
-  <link rel="shortcut icon" href="icon-512.png" />
+/* Prayer times widget */
+.pt-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent);
+  margin-top: 1.5rem;
+}
+.pt-cell {
+  padding: 1.25rem 0.75rem; text-align: center;
+  border-right: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent);
+}
+.pt-cell:last-child { border-right: none; }
+.pt-name { font-size: 11px; font-weight: 600; color: var(--p-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.pt-adhan { font-size: 1.15rem; font-weight: 600; color: var(--p-ink); font-variant-numeric: tabular-nums; }
+.pt-iqama { font-size: 12px; color: var(--p-muted); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+.pt-cell.is-next .pt-adhan { color: var(--p-accent); }
+.pt-cell.is-next { background: color-mix(in srgb, var(--p-accent) 6%, transparent); }
+.next-prayer-line { margin-top: 1rem; font-size: 14px; color: var(--p-muted); }
+.next-prayer-line strong { color: #39B54A; font-variant-numeric: tabular-nums; }
 
-  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dokda.org/" />
-  <meta property="og:title" content="DOKDA – Deutsch Orientalischer Kulturverein Darmstadt" />
-  <meta property="og:description" content="Uniting Muslims of all backgrounds in Darmstadt, Germany. Prayer times, events, and community." />
-  <meta property="og:image" content="https://dokda.org/icon-512.png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta property="og:site_name" content="DOKDA" />
-  <meta property="og:locale" content="en_DE" />
+/* Offer section surface */
+.section--offer { background: var(--p-surface); }
 
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="DOKDA – Deutsch Orientalischer Kulturverein Darmstadt" />
-  <meta name="twitter:description" content="Uniting Muslims of all backgrounds in Darmstadt, Germany." />
-  <meta name="twitter:image" content="https://dokda.org/icon-512.png" />
+/* Photo frame */
+.pl-frame { overflow: hidden; }
+.pl-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.pl-frame:hover img { transform: scale(1.03); }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+/* Footer dark ground */
+.closing { background: var(--p-inv-bg); padding: 4rem 0 0; }
+.closing__cta { padding-bottom: 3rem; border-bottom: 1px solid color-mix(in srgb, var(--p-inv-ink) 12%, transparent); margin-bottom: 3rem; }
+.section-head--split { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+@media (max-width: 639px) { .section-head--split { flex-direction: column; align-items: flex-start; } }
+.closing__links { padding-bottom: 2rem; }
+.footer__legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--p-inv-ink) 12%, transparent); display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--p-inv-muted); }
+.footer__legal a { color: var(--p-inv-muted); }
 
-  <!-- Structured data for Google -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "DOKDA – Deutsch Orientalischer Kulturverein Darmstadt e.V.",
-    "url": "https://dokda.org",
-    "logo": "https://dokda.org/icon-512.png",
-    "image": "https://dokda.org/icon-512.png",
-    "description": "Uniting Muslims of all backgrounds in Darmstadt, Germany.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Dieburger Str. 10",
-      "addressLocality": "Darmstadt",
-      "postalCode": "64287",
-      "addressCountry": "DE"
-    },
-    "telephone": "+49-157-53814555",
-    "sameAs": [
-      "https://www.facebook.com/DokdaDarmstadt",
-      "https://www.instagram.com/dokda.1"
-    ]
-  }
-  </script>
+/* Scroll progress */
+#scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--p-accent); z-index: 10001; transition: width 0.1s linear; border-radius: 0 2px 2px 0; }
 
-  <!-- PWA -->
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#085573" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="DOKDA" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
+/* WhatsApp FAB */
+.wa-fab {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9000;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #25D366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45); text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.wa-fab:hover { transform: scale(1.08); }
+.wa-fab svg { width: 28px; height: 28px; }
+
+/* Scroll to top */
+.scroll-top {
+  position: fixed; bottom: 1.5rem; right: 5rem; z-index: 9000;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(8,85,115,0.9); border: none; cursor: pointer;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.scroll-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+/* Mobile: stack offer grid */
+@media (max-width: 639px) {
+  .pt-grid { grid-template-columns: repeat(3, 1fr); }
+  .pt-cell:nth-child(3) { border-right: none; }
+  .pt-cell:nth-child(4) { border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent); }
+  .pt-cell:nth-child(5) { border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent); }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 
-  <!-- Scroll progress bar -->
-  <div id="scroll-progress"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- PWA Install Banner -->
-  <div id="install-banner" style="display:none;position:sticky;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#085573,#0a6d99);color:white;padding:0.75rem 1rem;box-shadow:0 4px 20px rgba(0,0,0,0.3);align-items:center;gap:0.85rem;width:100%;">
-    <img src="logo.png" alt="DOKDA" style="height:34px;filter:brightness(0) invert(1);flex-shrink:0;" />
-    <div style="flex:1;min-width:0;">
-      <div style="font-weight:700;font-size:0.9rem;line-height:1.2;">Install DOKDA App</div>
-      <div style="font-size:0.73rem;color:rgba(255,255,255,0.75);margin-top:1px;">Prayer times, events &amp; notifications</div>
-    </div>
-    <button id="install-btn" style="background:linear-gradient(135deg,#39B54A,#2A8638);color:white;border:none;border-radius:8px;padding:0.45rem 0.9rem;font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;flex-shrink:0;">Install</button>
-    <button id="install-dismiss" style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.4rem;cursor:pointer;padding:0 0.1rem;line-height:1;flex-shrink:0;">&times;</button>
-  </div>
-
-  <!-- iOS Install Guide Modal -->
-  <div id="ios-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.6);align-items:flex-end;justify-content:center;">
-    <div style="background:white;border-radius:20px 20px 0 0;padding:1.75rem 1.5rem 2rem;width:100%;max-width:480px;position:relative;">
-      <button onclick="document.getElementById('ios-modal').style.display='none'" style="position:absolute;top:1rem;right:1rem;background:#eee;border:none;border-radius:50%;width:30px;height:30px;font-size:1.1rem;cursor:pointer;line-height:30px;text-align:center;">&times;</button>
-      <div style="font-weight:800;font-size:1.1rem;color:#085573;margin-bottom:0.5rem;text-align:center;">Add DOKDA to Your Home Screen</div><div style="font-size:0.8rem;color:#b83232;background:#fff3f3;border-radius:8px;padding:0.5rem 0.75rem;margin-bottom:1rem;text-align:center;">&#9888; This only works in <strong>Safari</strong>. If you are in Chrome or WhatsApp, copy the link and open it in Safari first.</div>
-      <div style="display:flex;flex-direction:column;gap:1rem;">
-        <div style="display:flex;align-items:center;gap:1rem;background:#f3fafd;border-radius:12px;padding:0.9rem 1rem;">
-          <div style="background:#085573;color:white;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:1rem;">1</div>
-          <div style="font-size:0.92rem;color:#1a1a1a;">Tap the <strong>Share</strong> button <svg style="width:18px;height:18px;vertical-align:middle;" viewBox="0 0 24 24" fill="none" stroke="#085573" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> at the bottom of your Safari screen</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:1rem;background:#f3fafd;border-radius:12px;padding:0.9rem 1rem;">
-          <div style="background:#085573;color:white;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:1rem;">2</div>
-          <div style="font-size:0.92rem;color:#1a1a1a;">Scroll down and tap <strong>"Add to Home Screen"</strong></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:1rem;background:#f3fafd;border-radius:12px;padding:0.9rem 1rem;">
-          <div style="background:#39B54A;color:white;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:1rem;">3</div>
-          <div style="font-size:0.92rem;color:#1a1a1a;">Tap <strong>"Add"</strong> — DOKDA appears on your home screen!</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <nav class="navbar">
-    <a href="index.html" class="nav-logo">
-      <img src="logo.png" alt="DOKDA Logo" />
-      <div class="nav-logo-text">
-        <span class="logo-name">DOKDA</span>
-        <span class="logo-sub">Deutsch Orientalischer Kulturverein<br>Darmstadt</span>
-      </div>
+<!-- NAV: nav-split -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">
+      <img src="icon-512.png" alt="" width="28" height="28" style="border-radius:3px;margin-right:.5rem;vertical-align:middle" aria-hidden="true">
+      DOKDA
     </a>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="guides.html">Guides</a></li>
-      <li><a href="membership.html">Membership</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="donate.html" class="btn-donate-nav">Donate</a></li>
-    </ul>
-  </nav>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#prayer">Prayer</a></div>
+      <div class="nav__item"><a class="nav__link" href="#events">Events</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Dieburger+Str.+Bessungen+Darmstadt">Get directions</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-pattern"></div>
-    <div class="hero-content">
-      <p class="hero-sub" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1614;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</p>
-      <span class="hero-kicker">Darmstadt, Germany</span>
-      <h1>Deutsch Orientalischer Kulturverein</h1>
-      <h2>DOKDA &ndash; Darmstadt</h2>
-      <p class="hero-desc">Uniting Muslims of all backgrounds in Darmstadt. A place of worship, learning, and community.</p>
-      <div class="hero-actions">
-        <a href="about.html" class="btn-primary">Visit Us</a>
-        <a href="events.html" class="btn-secondary">Upcoming Events</a>
+<main id="top">
+
+  <!-- HERO: hero-place, full-bleed photo -->
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" src="EID 2026.jpeg" alt="Community members celebrating Eid at DOKDA, Darmstadt" style="--ly-pos: 50% 40%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Muslim community centre in Darmstadt</h1>
+        <p class="hero__lead">Daily prayer, Friday Jumu'ah, Eid celebrations and community events in Bessungen.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Dieburger+Str.+Bessungen+Darmstadt">Get directions</a>
+        </div>
       </div>
-      <div style="margin-top:1rem;">
-        <a href="guides.html" style="color:rgba(255,255,255,0.88);font-size:0.9rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.4);padding-bottom:1px;letter-spacing:0.02em;">Guide for New Students &rarr;</a>
-      </div>
-    </div>
-    <div class="hero-divider">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#ffffff"/>
-      </svg>
-    </div>
+    </div></div>
   </section>
 
-  <section class="prayer-section">
-    <div class="container">
-      <h2 class="section-title">Prayer Times <span class="date-label" id="today-date"></span></h2>
-      <div class="custom-prayer-widget">
-        <div class="prayer-clock-row">
-          <div class="prayer-clock-side">
-            <span class="pclock-label">Shur&#363;q</span>
-            <span class="pclock-time" id="pt-Sunrise">--:--</span>
+  <!-- PRAYER TIMES -->
+  <section class="section" id="prayer" aria-labelledby="prayer-h" style="--h:2">
+    <div class="wrap grid grid--top">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="prayer-h">Prayer times</h2>
+          <p id="pt-date-line">Today's adhan and iqama times in Darmstadt.</p>
+        </div>
+        <div class="pt-grid" id="prayer-times-row" aria-live="polite">
+          <div class="pt-cell" id="pt-cell-Fajr">
+            <div class="pt-name">Fajr</div>
+            <div class="pt-adhan" id="pt-Fajr">–:–</div>
+            <div class="pt-iqama" id="piq-Fajr"></div>
           </div>
-          <div class="prayer-clock-center">
-            <div class="pclock-mosque">DOKDA &middot; DARMSTADT</div>
-            <div class="pclock-live" id="live-clock">--:--:--</div>
-            <div class="pclock-date" id="pclock-date"></div>
-            <div class="pclock-hijri" id="pclock-hijri"></div>
+          <div class="pt-cell" id="pt-cell-Dhuhr">
+            <div class="pt-name">Dhuhr</div>
+            <div class="pt-adhan" id="pt-Dhuhr">–:–</div>
+            <div class="pt-iqama" id="piq-Dhuhr"></div>
           </div>
-          <div class="prayer-clock-side">
-            <span class="pclock-label">Jumu'ah</span>
-            <span class="pclock-time">13:30</span>
+          <div class="pt-cell" id="pt-cell-Asr">
+            <div class="pt-name">Asr</div>
+            <div class="pt-adhan" id="pt-Asr">–:–</div>
+            <div class="pt-iqama" id="piq-Asr"></div>
+          </div>
+          <div class="pt-cell" id="pt-cell-Maghrib">
+            <div class="pt-name">Maghrib</div>
+            <div class="pt-adhan" id="pt-Maghrib">–:–</div>
+            <div class="pt-iqama" id="piq-Maghrib"></div>
+          </div>
+          <div class="pt-cell" id="pt-cell-Isha">
+            <div class="pt-name">Isha</div>
+            <div class="pt-adhan" id="pt-Isha">–:–</div>
+            <div class="pt-iqama" id="piq-Isha"></div>
           </div>
         </div>
-        <div class="prayer-times-row" id="prayer-times-row">
-          <div class="pt-loading">Loading prayer times&hellip;</div>
-        </div>
+        <p class="next-prayer-line" id="next-prayer-line" style="display:none">
+          Next: <strong id="next-prayer-name">–</strong> in <strong id="next-prayer-cd">–:–</strong>
+        </p>
+        <p style="margin-top:1.5rem;font-size:14px;color:var(--p-muted)">
+          Friday Jumu'ah: Khutbah 13:00 · Salah 13:30 ·
+          <a class="link" href="https://mawaqit.net/en/d-o-k-d-a-darmstadt" target="_blank" rel="noopener">Full calendar on Mawaqit</a>
+        </p>
       </div>
-      <div class="next-prayer-banner" id="next-prayer-banner" style="display:none;">
-        <span class="prayer-dot"></span>
-        <span>Next prayer: <strong id="next-prayer-name">--</strong></span>
-        <span class="countdown-timer" id="next-prayer-countdown">--:--</span>
-      </div>
-      <p class="prayer-note">Times for Darmstadt, Germany &middot; via <a href="https://mawaqit.net/de/m/dokda-darmstadt-64287-germany-1" target="_blank" rel="noopener noreferrer" style="color:var(--blue-dark);font-weight:600;">Mawaqit</a></p>
+      <figure class="pl-frame span-4 start-9" style="height:380px" aria-hidden="false">
+        <img src="JUma Prayer.jpeg" alt="Worshippers in Jumu'ah prayer at DOKDA mosque" loading="lazy">
+      </figure>
     </div>
   </section>
 
-  <section class="counters-section reveal">
-    <div class="counters-grid">
-      <div class="counter-item">
-        <div class="counter-num" data-target="10">0+</div>
-        <div class="counter-label">Years Serving</div>
-      </div>
-      <div class="counter-item">
-        <div class="counter-num" data-target="300">0+</div>
-        <div class="counter-label">Event Attendees</div>
-      </div>
-      <div class="counter-item">
-        <div class="counter-num" data-target="100">0+</div>
-        <div class="counter-label">Registered Members</div>
-      </div>
-      <div class="counter-item">
-        <div class="counter-num" data-target="5">0+</div>
-        <div class="counter-label">Nationalities United</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="info-section">
-    <div class="container cards-row reveal">
-      <div class="card">
-        <div class="card-icon icon-badge">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M8 8a4 4 0 0 1 8 0c0 2-1.5 3-1.5 5h-5C9.5 11 8 10 8 8Z"/><path d="M4 21V13a2 2 0 0 1 2-2h1"/><path d="M20 21V13a2 2 0 0 0-2-2h-1"/><path d="M9.5 13h5v8h-5z"/><path d="M2 21h20"/></svg>
+  <!-- EVENTS: tall-small offer -->
+  <section class="section section--offer" id="events" aria-labelledby="events-h" style="--h:2">
+    <div class="wrap grid">
+      <div class="span-12">
+        <div class="section-head">
+          <h2 id="events-h">Events and gatherings</h2>
+          <p>Open to all Muslims in Darmstadt. Families and new arrivals welcome.</p>
         </div>
-        <h3>Friday Prayer</h3>
-        <p>Jumu'ah Khutbah begins shortly after Dhuhr adhan. All are welcome &mdash; please arrive early.</p>
       </div>
-      <div class="card">
-        <div class="card-icon icon-badge badge-green">
-          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </div>
-        <h3>Events</h3>
-        <p>Islamic lectures, Quran classes, community iftars, and cultural programmes throughout the year.</p>
-        <a href="events.html" class="card-link">See all events &rarr;</a>
-      </div>
-      <div class="card">
-        <div class="card-icon icon-badge">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <h3>Find Us</h3>
-        <p>Dieburger Str. 10<br>64287 Darmstadt-Nord, Germany</p>
-        <a href="https://maps.app.goo.gl/KEdS84KEJuu8p2cY8" target="_blank" rel="noopener noreferrer" class="card-link">Open in Maps &rarr;</a>
-      </div>
-      <div class="card">
-        <div class="card-icon icon-badge badge-green">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-        </div>
-        <h3>Support DOKDA</h3>
-        <p>Your donations keep our doors open and our programmes running. JazakAllah Khair.</p>
-        <a href="donate.html" class="card-link">Donate &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="info-section" style="background:white;">
-    <div class="container">
-      <h2 class="section-title">Our Community</h2>
-      <div class="gallery-grid reveal">
-        <div class="gallery-item span-2">
-          <img src="DOKDA Volunteers.jpeg" alt="DOKDA Volunteers" loading="lazy" />
-          <div class="gallery-overlay"><span>DOKDA Volunteers</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="JUma Prayer.jpeg" alt="Jumu'ah Prayer" loading="lazy" />
-          <div class="gallery-overlay"><span>Jumu'ah Prayer</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="EID 2025.jpeg" alt="Eid 2025" loading="lazy" />
-          <div class="gallery-overlay"><span>Eid Celebration 2025</span></div>
-        </div>
-        <div class="gallery-item span-2">
-          <img src="Dinner.png" alt="Community Dinner" loading="lazy" />
-          <div class="gallery-overlay"><span>Community Dinner</span></div>
-        </div>
-        <div class="gallery-item span-2">
-          <img src="Welcome Dinner 2026.jpeg" alt="Welcome Dinner 2026" loading="lazy" />
-          <div class="gallery-overlay"><span>Welcome Dinner 2026</span></div>
+      <figure class="pl-frame span-7" style="height:460px">
+        <img src="DOKDA Volunteers.jpeg" alt="DOKDA volunteers at a community event in Darmstadt" loading="lazy">
+      </figure>
+      <div class="span-5" style="display:flex;flex-direction:column;gap:1.5rem">
+        <figure class="pl-frame" style="height:230px">
+          <img src="Welcome Dinner 2026.jpeg" alt="Welcome dinner 2026 at DOKDA" loading="lazy">
+        </figure>
+        <div>
+          <h3>Community dinners and iftar</h3>
+          <p style="font-size:16px;line-height:1.6;color:var(--p-muted)">Shared meals for Ramadan, Eid and community milestones throughout the year. Everyone is welcome at the table.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="info-section">
-    <div class="container">
-      <h2 class="section-title">Management Team / Vorstand</h2>
-      <div class="mgmt-grid reveal">
-        <div class="mgmt-card">
-          <div class="mgmt-avatar">AQ</div>
-          <div>
-            <div class="mgmt-name">Ashraf Qureshi</div>
-            <div class="mgmt-role">Management</div>
-          </div>
+  <!-- ABOUT: story, 6/6 -->
+  <section class="section" id="about" aria-labelledby="about-h" style="--h:2">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="about-h">About DOKDA</h2>
         </div>
-        <div class="mgmt-card">
-          <img src="Fahad Ijlal.jpeg" alt="Syed Fahad Ijlal" class="mgmt-avatar mgmt-photo" />
-          <div>
-            <div class="mgmt-name">Syed Fahad Ijlal</div>
-            <div class="mgmt-role">Management</div>
-          </div>
-        </div>
-        <div class="mgmt-card">
-          <img src="Faraz Mehmood. Management picture.jpeg" alt="Faraz Mehmood" class="mgmt-avatar mgmt-photo" />
-          <div>
-            <div class="mgmt-name">Faraz Mehmood</div>
-            <div class="mgmt-role">Management</div>
-          </div>
+        <p style="font-size:16px;line-height:1.75;color:var(--p-muted)">DOKDA — Deutsch Orientalischer Kulturverein Darmstadt e.V. — has brought together Muslims of all backgrounds in Darmstadt since 1998. The centre offers daily congregational prayer, educational programmes, youth activities and a gathering place for the whole community.</p>
+        <p style="margin-top:1rem;font-size:16px;line-height:1.75;color:var(--p-muted)">Membership is open to everyone. We welcome new members throughout the year.</p>
+        <div class="btn-row" style="margin-top:2rem">
+          <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Dieburger+Str.+Bessungen+Darmstadt">Get directions</a>
+          <a class="btn btn--secondary" href="guides.html">Community guides</a>
         </div>
       </div>
-      <div class="mem-cta-block">
-        <h2>Ready to Join? / Bereit beizutreten?</h2>
-        <p>Fill out the form and become part of the DOKDA family today.<br>
-          F&uuml;llen Sie das Formular aus und werden Sie noch heute Teil der DOKDA-Familie.</p>
-        <a href="https://forms.gle/KEttbPnV1sTEhq9M9" target="_blank" rel="noopener noreferrer" class="btn-member">
-          Apply Now / Jetzt Mitglied werden &rarr;
+      <figure class="pl-frame span-5 start-8" style="height:460px">
+        <img src="Dinner.png" alt="Community dinner at DOKDA" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER: footer-visit, dark ground -->
+<footer class="closing" id="visit" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h" style="color:var(--p-inv-ink)">Visit DOKDA</h2>
+          <p style="color:var(--p-inv-muted);font-size:1.1rem;margin-top:.5rem">The mosque is open for all five daily prayers.</p>
+        </div>
+        <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Dieburger+Str.+Bessungen+Darmstadt">
+          Get directions
+          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
         </a>
       </div>
     </div>
-  </section>
-
-  <footer class="footer">
-    <div class="footer-grid">
-      <!-- Brand col -->
-      <div class="footer-col footer-brand-col">
-        <div class="footer-brand">
-          <img src="logo.png" alt="DOKDA" class="footer-logo" />
-          <span>DOKDA</span>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <h3 style="color:var(--p-inv-ink);margin-bottom:.75rem">Address</h3>
+          <address style="color:var(--p-inv-muted);font-style:normal;font-size:15px;line-height:1.7">Dieburger Str., Bessungen<br>Darmstadt, Germany</address>
+          <p style="margin-top:.75rem"><a class="link" href="https://www.openstreetmap.org/search?query=Dieburger+Str.+Bessungen+Darmstadt" style="color:var(--p-inv-accent)">Get directions</a></p>
         </div>
-        <p>Deutsch Orientalischer Kulturverein Darmstadt e.V. — Uniting Muslims of all backgrounds since 2013.</p>
-        <div class="footer-social" style="margin-top:1.1rem;justify-content:flex-start;">
-          <a href="https://www.facebook.com/DokdaDarmstadt" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/dokda.1" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
+        <div class="span-4 start-5 stack-4">
+          <h3 style="color:var(--p-inv-ink);margin-bottom:.75rem">Prayer</h3>
+          <p style="color:var(--p-inv-muted);font-size:15px;line-height:1.7">Five daily prayers open to all.<br>Friday Jumu'ah: Khutbah 13:00, salah 13:30.</p>
+          <p style="margin-top:.75rem"><a class="link" href="https://mawaqit.net/en/d-o-k-d-a-darmstadt" target="_blank" rel="noopener" style="color:var(--p-inv-accent)">Prayer calendar</a></p>
+        </div>
+        <div class="span-4 start-9 stack-4">
+          <h3 style="color:var(--p-inv-ink);margin-bottom:.75rem">Membership</h3>
+          <p style="color:var(--p-inv-muted);font-size:15px;line-height:1.7">Open to all Muslims in Darmstadt. Contact us to join the community.</p>
+          <p style="margin-top:.75rem"><a class="link" href="https://wa.me/4915753814555" target="_blank" rel="noopener" style="color:var(--p-inv-accent)">Contact via WhatsApp</a></p>
         </div>
       </div>
-      <!-- Quick links -->
-      <div class="footer-col">
-        <div class="footer-col-title">Quick Links</div>
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="guides.html">Guides</a></li>
-          <li><a href="membership.html">Membership</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="donate.html">Donate</a></li>
-        </ul>
-      </div>
-      <!-- Today's prayers mini -->
-      <div class="footer-col">
-        <div class="footer-col-title">Today's Prayers</div>
-        <div class="footer-prayer-mini" id="footer-prayers">
-          <div class="fpm-row"><span class="fpm-name">Fajr</span><span class="fpm-time" id="fpm-Fajr">--:--</span></div>
-          <div class="fpm-row"><span class="fpm-name">Dhuhr</span><span class="fpm-time" id="fpm-Dhuhr">--:--</span></div>
-          <div class="fpm-row"><span class="fpm-name">Asr</span><span class="fpm-time" id="fpm-Asr">--:--</span></div>
-          <div class="fpm-row"><span class="fpm-name">Maghrib</span><span class="fpm-time" id="fpm-Maghrib">--:--</span></div>
-          <div class="fpm-row"><span class="fpm-name">Isha</span><span class="fpm-time" id="fpm-Isha">--:--</span></div>
-        </div>
-      </div>
-      <!-- Contact/visit -->
-      <div class="footer-col">
-        <div class="footer-col-title">Visit Us</div>
-        <ul class="footer-links">
-          <li><a href="https://maps.google.com/?q=Dieburger+Str.+10,+64287+Darmstadt" target="_blank" rel="noopener noreferrer">
-            <svg style="width:14px;height:14px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Dieburger Str. 10, Darmstadt</a></li>
-          <li><a href="tel:+4915753814555">
-            <svg style="width:14px;height:14px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +49 157 53814555</a></li>
-          <li><a href="https://mawaqit.net/de/m/dokda-darmstadt-64287-germany-1" target="_blank" rel="noopener noreferrer">Prayer times on Mawaqit</a></li>
-          <li><a href="https://forms.gle/KEttbPnV1sTEhq9M9" target="_blank" rel="noopener noreferrer">Become a Member</a></li>
-        </ul>
+      <div class="footer__legal">
+        <span>&copy; 2026 DOKDA e.V.</span>
+        <a href="guides.html">Guides</a>
+        <a href="#" onclick="return false">Privacy</a>
+        <a href="#" onclick="return false">Imprint</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">&copy; <span id="year"></span> DOKDA e.V. &middot; All rights reserved</p>
-      <p style="font-size:0.72rem;color:rgba(255,255,255,0.22);margin:0;">Dieburger Str. 10 &middot; 64287 Darmstadt</p>
-    </div>
-  </footer>
+  </div>
+</footer>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/4915753814555" class="wa-fab" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DOKDA">
-    <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.448.635 4.746 1.748 6.746L2 30l7.47-1.715A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm7.07 19.07c-.295.83-1.46 1.52-2.395 1.72-.638.135-1.47.243-4.273-.918-3.59-1.47-5.908-5.1-6.09-5.332-.175-.232-1.47-1.96-1.47-3.74 0-1.78.932-2.655 1.263-3.013.295-.32.78-.467 1.246-.467.15 0 .285.008.407.015.357.015.537.036.773.598.295.7 1.015 2.48 1.1 2.66.087.18.175.418.052.65-.115.24-.218.347-.398.555-.18.208-.35.368-.53.593-.163.198-.347.41-.143.767.204.35.908 1.493 1.948 2.418 1.342 1.195 2.455 1.572 2.845 1.74.39.168.618.14.847-.082.236-.228.996-1.163 1.26-1.562.257-.398.517-.332.872-.2.357.135 2.267 1.07 2.657 1.265.39.198.648.293.743.457.093.168.093.967-.202 1.797z"/>
-    </svg>
-  </a>
+<!-- Mobile action bar -->
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Dieburger+Str.+Bessungen+Darmstadt">Get directions</a>
+</nav>
 
-  <!-- Scroll to top -->
-  <button class="scroll-top" id="scroll-top" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="18 15 12 9 6 15"/>
-    </svg>
-  </button>
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/4915753814555" class="wa-fab" aria-label="Contact us on WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.528 5.845L0 24l6.335-1.508A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.794 9.794 0 01-5.001-1.372l-.359-.214-3.72.886.916-3.619-.235-.372A9.794 9.794 0 012.182 12C2.182 6.564 6.564 2.182 12 2.182S21.818 6.564 21.818 12 17.436 21.818 12 21.818z"/></svg>
+</a>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+<!-- Scroll to top -->
+<button class="scroll-top" id="scroll-top" aria-label="Back to top">
+  <svg viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M9 13V5M5 9l4-4 4 4"/></svg>
+</button>
+
+<script>
+(function(){
+  // Scroll progress bar
+  const bar = document.getElementById('scroll-progress');
+  const topBtn = document.getElementById('scroll-top');
+  window.addEventListener('scroll', function(){
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    bar.style.width = Math.min(pct, 100) + '%';
+    topBtn.classList.toggle('visible', window.scrollY > 320);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  // Prayer times
+  const PRAYERS = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  const IQAMA = {Fajr:'06:30', Dhuhr:'13:00', Asr:'+10', Maghrib:'+3', Isha:'+5'};
+  const MAWAQIT_CAL = [{"1":["06:52","08:22","12:34","14:48","16:35","19:00"],"2":["06:52","08:22","12:34","14:49","16:36","19:00"],"3":["06:52","08:22","12:35","14:50","16:37","19:00"],"4":["06:51","08:21","12:35","14:51","16:38","19:00"],"5":["06:51","08:21","12:36","14:52","16:39","19:00"],"6":["06:51","08:21","12:36","14:53","16:40","19:00"],"7":["06:51","08:21","12:37","14:54","16:41","19:00"],"8":["06:50","08:20","12:37","14:56","16:42","19:00"],"9":["06:50","08:20","12:37","14:57","16:44","19:00"],"10":["06:49","08:19","12:38","14:58","16:45","19:00"],"11":["06:49","08:19","12:38","14:59","16:46","19:00"],"12":["06:48","08:18","12:39","15:01","16:48","19:00"],"13":["06:48","08:18","12:39","15:02","16:49","19:00"],"14":["06:47","08:17","12:39","15:04","16:51","19:00"],"15":["06:46","08:16","12:40","15:05","16:52","19:00"],"16":["06:46","08:16","12:40","15:06","16:54","19:00"],"17":["06:45","08:15","12:40","15:08","16:55","19:00"],"18":["06:44","08:14","12:41","15:09","16:57","19:00"],"19":["06:43","08:13","12:41","15:11","16:58","19:00"],"20":["06:42","08:12","12:41","15:12","17:00","19:00"],"21":["06:41","08:11","12:42","15:14","17:01","19:00"],"22":["06:40","08:10","12:42","15:16","17:03","19:00"],"23":["06:39","08:09","12:42","15:17","17:05","19:00"],"24":["06:38","08:08","12:42","15:19","17:06","19:00"],"25":["06:37","08:07","12:43","15:20","17:08","19:00"],"26":["06:35","08:05","12:43","15:22","17:09","19:00"],"27":["06:34","08:04","12:43","15:23","17:11","19:00"],"28":["06:33","08:03","12:43","15:25","17:13","19:00"],"29":["06:32","08:02","12:44","15:27","17:15","19:00"],"30":["06:30","08:00","12:44","15:28","17:16","19:00"],"31":["06:29","07:59","12:44","15:30","17:18","19:00"]},{"1":["06:28","07:58","12:44","15:32","17:20","19:00"],"2":["06:26","07:56","12:44","15:33","17:21","19:00"],"3":["06:25","07:55","12:44","15:35","17:23","19:00"],"4":["06:24","07:54","12:44","15:36","17:25","19:00"],"5":["06:22","07:52","12:44","15:38","17:27","19:00"],"6":["06:20","07:50","12:45","15:40","17:29","19:00"],"7":["06:18","07:48","12:45","15:41","17:30","19:00"],"8":["06:17","07:47","12:45","15:43","17:32","19:02"],"9":["06:15","07:45","12:45","15:45","17:33","19:03"],"10":["06:13","07:43","12:45","15:46","17:35","19:05"],"11":["06:12","07:42","12:45","15:48","17:37","19:07"],"12":["06:10","07:40","12:45","15:50","17:39","19:09"],"13":["06:08","07:38","12:45","15:51","17:40","19:10"],"14":["06:06","07:36","12:45","15:53","17:42","19:12"],"15":["06:05","07:35","12:45","15:54","17:44","19:14"],"16":["06:03","07:33","12:45","15:56","17:46","19:16"],"17":["06:01","07:31","12:44","15:58","17:47","19:17"],"18":["05:59","07:29","12:44","15:59","17:49","19:19"],"19":["05:57","07:27","12:44","16:01","17:51","19:21"],"20":["05:55","07:25","12:44","16:02","17:52","19:22"],"21":["05:53","07:23","12:44","16:04","17:54","19:24"],"22":["05:52","07:22","12:44","16:05","17:56","19:26"],"23":["05:50","07:20","12:44","16:07","17:58","19:28"],"24":["05:48","07:18","12:44","16:08","17:59","19:29"],"25":["05:46","07:16","12:44","16:10","18:01","19:31"],"26":["05:44","07:14","12:43","16:11","18:03","19:33"],"27":["05:42","07:12","12:43","16:13","18:04","19:34"],"28":["05:40","07:10","12:43","16:14","18:06","19:36"],"29":["05:38","07:08","12:43","16:16","18:08","19:38"]},{"1":["05:36","07:06","12:43","16:16","18:09","19:39"],"2":["05:33","07:03","12:43","16:17","18:11","19:41"],"3":["05:31","07:01","12:42","16:19","18:13","19:43"],"4":["05:29","06:59","12:42","16:20","18:14","19:44"],"5":["05:27","06:57","12:42","16:22","18:16","19:46"],"6":["05:25","06:55","12:42","16:23","18:18","19:48"],"7":["05:23","06:53","12:42","16:25","18:19","19:49"],"8":["05:21","06:51","12:41","16:26","18:21","19:51"],"9":["05:19","06:49","12:41","16:27","18:23","19:53"],"10":["05:17","06:47","12:41","16:29","18:24","19:54"],"11":["05:14","06:44","12:41","16:30","18:26","19:56"],"12":["05:12","06:42","12:40","16:31","18:27","19:57"],"13":["05:10","06:40","12:40","16:33","18:29","19:59"],"14":["05:08","06:38","12:40","16:34","18:31","20:01"],"15":["05:06","06:36","12:39","16:35","18:32","20:02"],"16":["05:04","06:34","12:39","16:37","18:34","20:04"],"17":["05:01","06:31","12:39","16:38","18:36","20:06"],"18":["04:59","06:29","12:39","16:39","18:37","20:07"],"19":["04:57","06:27","12:38","16:41","18:39","20:09"],"20":["04:55","06:25","12:38","16:42","18:40","20:10"],"21":["04:53","06:23","12:38","16:43","18:42","20:12"],"22":["04:51","06:21","12:37","16:44","18:44","20:14"],"23":["04:48","06:18","12:37","16:46","18:45","20:15"],"24":["04:46","06:16","12:37","16:47","18:47","20:17"],"25":["04:44","06:14","12:36","16:48","18:48","20:18"],"26":["04:42","06:12","12:36","16:49","18:50","20:20"],"27":["04:40","06:10","12:36","16:50","18:51","20:21"],"28":["04:37","06:07","12:36","16:52","18:53","20:23"],"29":["05:35","07:05","13:35","17:53","19:55","21:25"],"30":["05:33","07:03","13:35","17:54","19:56","21:26"],"31":["05:31","07:01","13:35","17:55","19:58","21:28"]},{"1":["05:29","06:59","13:34","17:56","19:59","21:29"],"2":["05:27","06:57","13:34","17:58","20:01","21:31"],"3":["05:24","06:54","13:34","17:59","20:03","21:33"],"4":["05:22","06:52","13:33","18:00","20:04","21:34"],"5":["05:20","06:50","13:33","18:01","20:06","21:36"],"6":["05:18","06:48","13:33","18:02","20:07","21:37"],"7":["05:16","06:46","13:33","18:03","20:09","21:39"],"8":["05:14","06:44","13:32","18:04","20:10","21:40"],"9":["05:12","06:42","13:32","18:05","20:12","21:42"],"10":["05:09","06:39","13:32","18:06","20:14","21:44"],"11":["05:07","06:37","13:32","18:08","20:15","21:45"],"12":["05:05","06:35","13:31","18:09","20:17","21:47"],"13":["05:03","06:33","13:31","18:10","20:18","21:48"],"14":["05:01","06:31","13:31","18:11","20:20","21:50"],"15":["04:59","06:29","13:31","18:12","20:21","21:51"],"16":["04:57","06:27","13:30","18:13","20:23","21:53"],"17":["04:55","06:25","13:30","18:14","20:25","21:55"],"18":["04:53","06:23","13:30","18:15","20:26","21:56"],"19":["04:51","06:21","13:30","18:16","20:28","21:58"],"20":["04:49","06:19","13:29","18:17","20:29","21:59"],"21":["04:47","06:17","13:29","18:18","20:31","22:01"],"22":["04:45","06:15","13:29","18:19","20:32","22:02"],"23":["04:43","06:13","13:29","18:20","20:34","22:04"],"24":["04:41","06:11","13:29","18:21","20:36","22:06"],"25":["04:39","06:09","13:28","18:22","20:37","22:07"],"26":["04:37","06:07","13:28","18:23","20:39","22:09"],"27":["04:36","06:06","13:28","18:24","20:40","22:10"],"28":["04:34","06:04","13:28","18:25","20:42","22:12"],"29":["04:32","06:02","13:28","18:26","20:43","22:13"],"30":["04:30","06:00","13:28","18:27","20:45","22:15"]},{"1":["04:28","05:58","13:28","18:28","20:46","22:16"],"2":["04:27","05:57","13:27","18:29","20:48","22:18"],"3":["04:25","05:55","13:27","18:30","20:49","22:19"],"4":["04:23","05:53","13:27","18:30","20:51","22:21"],"5":["04:21","05:51","13:27","18:31","20:53","22:23"],"6":["04:20","05:50","13:27","18:32","20:54","22:24"],"7":["04:18","05:48","13:27","18:33","20:56","22:26"],"8":["04:16","05:46","13:27","18:34","20:57","22:27"],"9":["04:15","05:45","13:27","18:35","20:58","22:28"],"10":["04:13","05:43","13:27","18:36","21:00","22:30"],"11":["04:12","05:42","13:27","18:37","21:01","22:31"],"12":["04:10","05:40","13:27","18:38","21:03","22:33"],"13":["04:09","05:39","13:27","18:38","21:04","22:34"],"14":["04:07","05:37","13:27","18:39","21:06","22:36"],"15":["04:06","05:36","13:27","18:40","21:07","22:37"],"16":["04:05","05:35","13:27","18:41","21:09","22:39"],"17":["04:03","05:33","13:27","18:42","21:10","22:40"],"18":["04:02","05:32","13:27","18:43","21:11","22:41"],"19":["04:01","05:31","13:27","18:43","21:13","22:43"],"20":["04:00","05:30","13:27","18:44","21:14","22:44"],"21":["03:58","05:28","13:27","18:45","21:15","22:45"],"22":["03:57","05:27","13:27","18:46","21:17","22:47"],"23":["03:56","05:26","13:27","18:47","21:18","22:48"],"24":["03:55","05:25","13:27","18:48","21:19","22:49"],"25":["03:54","05:24","13:27","18:49","21:20","22:50"],"26":["03:53","05:23","13:27","18:49","21:21","22:51"],"27":["03:52","05:22","13:27","18:50","21:23","22:53"],"28":["03:51","05:21","13:28","18:50","21:24","22:54"],"29":["03:50","05:20","13:28","18:51","21:25","22:55"],"30":["03:49","05:19","13:28","18:51","21:26","22:56"],"31":["03:49","05:19","13:28","18:52","21:27","22:57"]},{"1":["03:48","05:18","13:29","18:53","21:28","22:58"],"2":["03:47","05:17","13:29","18:53","21:29","22:59"],"3":["03:47","05:17","13:29","18:54","21:30","23:00"],"4":["03:46","05:16","13:29","18:54","21:31","23:01"],"5":["03:45","05:15","13:29","18:55","21:32","23:02"],"6":["03:45","05:15","13:30","18:56","21:33","23:03"],"7":["03:44","05:14","13:30","18:56","21:33","23:03"],"8":["03:44","05:14","13:30","18:57","21:34","23:04"],"9":["03:44","05:14","13:30","18:57","21:35","23:05"],"10":["03:43","05:13","13:30","18:58","21:36","23:06"],"11":["03:43","05:13","13:30","18:58","21:36","23:06"],"12":["03:43","05:13","13:30","18:58","21:37","23:07"],"13":["03:43","05:13","13:30","18:59","21:37","23:07"],"14":["03:43","05:13","13:31","18:59","21:38","23:08"],"15":["03:42","05:12","13:31","19:00","21:38","23:08"],"16":["03:42","05:12","13:31","19:00","21:39","23:09"],"17":["03:42","05:12","13:31","19:00","21:39","23:09"],"18":["03:43","05:13","13:31","19:01","21:40","23:10"],"19":["03:43","05:13","13:32","19:01","21:40","23:10"],"20":["03:43","05:13","13:32","19:01","21:40","23:10"],"21":["03:43","05:13","13:32","19:01","21:40","23:10"],"22":["03:43","05:13","13:32","19:02","21:40","23:10"],"23":["03:44","05:14","13:32","19:02","21:41","23:11"],"24":["03:44","05:14","13:33","19:02","21:41","23:11"],"25":["03:44","05:14","13:33","19:02","21:41","23:11"],"26":["03:45","05:15","13:33","19:02","21:41","23:11"],"27":["03:45","05:15","13:33","19:02","21:41","23:11"],"28":["03:46","05:16","13:34","19:02","21:40","23:10"],"29":["03:46","05:16","13:34","19:02","21:40","23:10"],"30":["03:47","05:17","13:34","19:02","21:40","23:10"]},{"1":["03:48","05:18","13:34","19:02","21:40","23:10"],"2":["03:48","05:18","13:34","19:02","21:39","23:09"],"3":["03:49","05:19","13:35","19:02","21:39","23:09"],"4":["03:50","05:20","13:35","19:01","21:38","23:08"],"5":["03:50","05:20","13:35","19:01","21:38","23:08"],"6":["03:51","05:21","13:35","19:01","21:37","23:07"],"7":["03:52","05:22","13:35","19:01","21:37","23:07"],"8":["03:53","05:23","13:35","19:01","21:36","23:06"],"9":["03:54","05:24","13:36","19:01","21:36","23:06"],"10":["03:55","05:25","13:36","19:00","21:35","23:05"],"11":["03:56","05:26","13:36","19:00","21:34","23:04"],"12":["03:57","05:27","13:36","19:00","21:33","23:03"],"13":["03:58","05:28","13:36","19:00","21:32","23:02"],"14":["03:59","05:29","13:36","18:59","21:32","23:02"],"15":["04:00","05:30","13:36","18:59","21:31","23:01"],"16":["04:01","05:31","13:36","18:58","21:30","23:00"],"17":["04:03","05:33","13:36","18:58","21:29","22:59"],"18":["04:04","05:34","13:36","18:57","21:28","22:58"],"19":["04:05","05:35","13:36","18:57","21:27","22:57"],"20":["04:06","05:36","13:36","18:56","21:25","22:55"],"21":["04:07","05:37","13:36","18:55","21:24","22:54"],"22":["04:09","05:39","13:36","18:55","21:23","22:53"],"23":["04:10","05:40","13:36","18:54","21:22","22:52"],"24":["04:11","05:41","13:36","18:53","21:20","22:50"],"25":["04:13","05:43","13:36","18:53","21:19","22:49"],"26":["04:14","05:44","13:36","18:52","21:18","22:48"],"27":["04:15","05:45","13:36","18:51","21:16","22:46"],"28":["04:17","05:47","13:36","18:50","21:15","22:45"],"29":["04:18","05:48","13:36","18:49","21:14","22:44"],"30":["04:19","05:49","13:36","18:48","21:12","22:42"],"31":["04:21","05:51","13:36","18:48","21:11","22:41"]},{"1":["04:22","05:52","13:36","18:47","21:09","22:39"],"2":["04:24","05:54","13:36","18:46","21:07","22:37"],"3":["04:25","05:55","13:36","18:45","21:06","22:36"],"4":["04:27","05:57","13:36","18:44","21:04","22:34"],"5":["04:28","05:58","13:36","18:43","21:03","22:33"],"6":["04:29","05:59","13:36","18:42","21:01","22:31"],"7":["04:31","06:01","13:36","18:40","20:59","22:29"],"8":["04:32","06:02","13:36","18:39","20:57","22:27"],"9":["04:34","06:04","13:35","18:38","20:56","22:26"],"10":["04:35","06:05","13:35","18:37","20:54","22:24"],"11":["04:37","06:07","13:35","18:36","20:52","22:22"],"12":["04:38","06:08","13:35","18:35","20:50","22:20"],"13":["04:40","06:10","13:35","18:33","20:48","22:18"],"14":["04:41","06:11","13:35","18:32","20:47","22:17"],"15":["04:43","06:13","13:35","18:31","20:45","22:15"],"16":["04:44","06:14","13:34","18:29","20:43","22:13"],"17":["04:46","06:16","13:34","18:28","20:41","22:11"],"18":["04:47","06:17","13:34","18:27","20:39","22:09"],"19":["04:49","06:19","13:34","18:25","20:37","22:07"],"20":["04:50","06:20","13:34","18:24","20:35","22:05"],"21":["04:52","06:22","13:34","18:22","20:33","22:03"],"22":["04:53","06:23","13:33","18:21","20:31","22:01"],"23":["04:55","06:25","13:33","18:20","20:29","21:59"],"24":["04:56","06:26","13:33","18:18","20:27","21:57"],"25":["04:58","06:28","13:33","18:17","20:25","21:55"],"26":["04:59","06:29","13:32","18:15","20:23","21:53"],"27":["05:01","06:31","13:32","18:13","20:21","21:51"],"28":["05:02","06:32","13:32","18:12","20:19","21:49"],"29":["05:04","06:34","13:31","18:10","20:16","21:46"],"30":["05:05","06:35","13:31","18:09","20:14","21:44"],"31":["05:07","06:37","13:31","18:07","20:12","21:42"]},{"1":["05:08","06:38","13:30","18:05","20:10","21:40"],"2":["05:10","06:40","13:30","18:04","20:08","21:38"],"3":["05:11","06:41","13:30","18:02","20:06","21:36"],"4":["05:13","06:43","13:29","18:00","20:04","21:34"],"5":["05:14","06:44","13:29","17:59","20:02","21:32"],"6":["05:16","06:46","13:29","17:57","19:59","21:29"],"7":["05:17","06:47","13:28","17:55","19:57","21:27"],"8":["05:19","06:49","13:28","17:54","19:55","21:25"],"9":["05:20","06:50","13:28","17:52","19:53","21:23"],"10":["05:22","06:52","13:27","17:50","19:51","21:21"],"11":["05:23","06:53","13:27","17:48","19:48","21:18"],"12":["05:25","06:55","13:27","17:46","19:46","21:16"],"13":["05:26","06:56","13:26","17:45","19:44","21:14"],"14":["05:28","06:58","13:26","17:43","19:42","21:12"],"15":["05:29","06:59","13:26","17:41","19:40","21:10"],"16":["05:31","07:01","13:25","17:39","19:37","21:07"],"17":["05:32","07:02","13:25","17:37","19:35","21:05"],"18":["05:34","07:04","13:25","17:35","19:33","21:03"],"19":["05:35","07:05","13:24","17:34","19:31","21:01"],"20":["05:37","07:07","13:24","17:32","19:29","20:59"],"21":["05:38","07:08","13:24","17:30","19:26","20:56"],"22":["05:40","07:10","13:23","17:28","19:24","20:54"],"23":["05:41","07:11","13:23","17:26","19:22","20:52"],"24":["05:43","07:13","13:22","17:24","19:20","20:50"],"25":["05:44","07:14","13:22","17:22","19:17","20:47"],"26":["05:46","07:16","13:22","17:20","19:15","20:45"],"27":["05:47","07:17","13:21","17:18","19:13","20:43"],"28":["05:49","07:19","13:21","17:17","19:11","20:41"],"29":["05:50","07:20","13:21","17:15","19:09","20:39"],"30":["05:52","07:22","13:20","17:13","19:07","20:37"]},{"1":["05:53","07:23","13:19","17:11","19:04","20:34"],"2":["05:55","07:25","13:19","17:09","19:02","20:32"],"3":["05:56","07:26","13:19","17:07","19:00","20:30"],"4":["05:58","07:28","13:18","17:05","18:58","20:28"],"5":["06:00","07:30","13:18","17:03","18:56","20:26"],"6":["06:01","07:31","13:18","17:01","18:54","20:24"],"7":["06:03","07:33","13:17","16:59","18:51","20:21"],"8":["06:04","07:34","13:17","16:57","18:49","20:19"],"9":["06:06","07:36","13:17","16:55","18:47","20:17"],"10":["06:07","07:37","13:17","16:54","18:45","20:15"],"11":["06:09","07:39","13:16","16:52","18:43","20:13"],"12":["06:11","07:41","13:16","16:50","18:41","20:11"],"13":["06:12","07:42","13:16","16:48","18:39","20:09"],"14":["06:14","07:44","13:16","16:46","18:37","20:07"],"15":["06:15","07:45","13:15","16:44","18:35","20:05"],"16":["06:17","07:47","13:15","16:42","18:33","20:03"],"17":["06:19","07:49","13:15","16:40","18:31","20:01"],"18":["06:20","07:50","13:15","16:39","18:29","19:59"],"19":["06:22","07:52","13:15","16:37","18:27","19:57"],"20":["06:23","07:53","13:14","16:35","18:25","19:55"],"21":["06:25","07:55","13:14","16:33","18:23","19:53"],"22":["06:27","07:57","13:14","16:31","18:21","19:51"],"23":["06:28","07:58","13:14","16:29","18:19","19:49"],"24":["06:30","08:00","13:14","16:27","18:17","19:47"],"25":["05:32","07:02","12:14","15:26","17:15","19:00"],"26":["05:33","07:03","12:14","15:24","17:13","19:00"],"27":["05:35","07:05","12:14","15:23","17:12","19:00"],"28":["05:37","07:07","12:14","15:21","17:10","19:00"],"29":["05:38","07:08","12:13","15:19","17:08","19:00"],"30":["05:40","07:10","12:13","15:17","17:06","19:00"],"31":["05:42","07:12","12:13","15:16","17:04","19:00"]},{"1":["05:43","07:13","12:13","15:14","17:03","19:00"],"2":["05:45","07:15","12:13","15:13","17:01","19:00"],"3":["05:47","07:17","12:13","15:11","16:59","19:00"],"4":["05:48","07:18","12:13","15:09","16:58","19:00"],"5":["05:50","07:20","12:13","15:08","16:56","19:00"],"6":["05:52","07:22","12:13","15:06","16:55","19:00"],"7":["05:53","07:23","12:13","15:05","16:53","19:00"],"8":["05:55","07:25","12:14","15:03","16:51","19:00"],"9":["05:57","07:27","12:14","15:02","16:50","19:00"],"10":["05:58","07:28","12:14","15:01","16:49","19:00"],"11":["06:00","07:30","12:14","14:59","16:47","19:00"],"12":["06:02","07:32","12:14","14:58","16:46","19:00"],"13":["06:03","07:33","12:14","14:57","16:44","19:00"],"14":["06:05","07:35","12:14","14:55","16:43","19:00"],"15":["06:06","07:36","12:14","14:54","16:42","19:00"],"16":["06:08","07:38","12:15","14:53","16:41","19:00"],"17":["06:10","07:40","12:15","14:52","16:39","19:00"],"18":["06:11","07:41","12:15","14:51","16:38","19:00"],"19":["06:13","07:43","12:15","14:50","16:37","19:00"],"20":["06:14","07:44","12:15","14:49","16:36","19:00"],"21":["06:16","07:46","12:16","14:48","16:35","19:00"],"22":["06:18","07:48","12:16","14:47","16:34","19:00"],"23":["06:19","07:49","12:16","14:46","16:33","19:00"],"24":["06:21","07:51","12:17","14:45","16:32","19:00"],"25":["06:22","07:52","12:17","14:44","16:31","19:00"],"26":["06:23","07:53","12:17","14:43","16:31","19:00"],"27":["06:25","07:55","12:18","14:42","16:30","19:00"],"28":["06:26","07:56","12:18","14:42","16:29","19:00"],"29":["06:28","07:58","12:18","14:41","16:28","19:00"],"30":["06:29","07:59","12:19","14:41","16:28","19:00"]},{"1":["06:30","08:00","12:19","14:40","16:27","19:00"],"2":["06:32","08:02","12:19","14:39","16:27","19:00"],"3":["06:33","08:03","12:20","14:39","16:26","19:00"],"4":["06:34","08:04","12:20","14:39","16:26","19:00"],"5":["06:35","08:05","12:21","14:38","16:25","19:00"],"6":["06:37","08:07","12:21","14:38","16:25","19:00"],"7":["06:38","08:08","12:21","14:38","16:25","19:00"],"8":["06:39","08:09","12:22","14:37","16:25","19:00"],"9":["06:40","08:10","12:22","14:37","16:24","19:00"],"10":["06:41","08:11","12:23","14:37","16:24","19:00"],"11":["06:42","08:12","12:23","14:37","16:24","19:00"],"12":["06:43","08:13","12:24","14:37","16:24","19:00"],"13":["06:44","08:14","12:24","14:37","16:24","19:00"],"14":["06:45","08:15","12:25","14:37","16:24","19:00"],"15":["06:45","08:15","12:25","14:37","16:25","19:00"],"16":["06:46","08:16","12:26","14:38","16:25","19:00"],"17":["06:47","08:17","12:26","14:38","16:25","19:00"],"18":["06:48","08:18","12:27","14:38","16:25","19:00"],"19":["06:48","08:18","12:27","14:39","16:26","19:00"],"20":["06:49","08:19","12:28","14:39","16:26","19:00"],"21":["06:49","08:19","12:28","14:39","16:27","19:00"],"22":["06:50","08:20","12:29","14:40","16:27","19:00"],"23":["06:50","08:20","12:29","14:40","16:28","19:00"],"24":["06:51","08:21","12:30","14:41","16:29","19:00"],"25":["06:51","08:21","12:30","14:42","16:29","19:00"],"26":["06:51","08:21","12:31","14:42","16:30","19:00"],"27":["06:51","08:21","12:31","14:43","16:31","19:00"],"28":["06:52","08:22","12:32","14:44","16:32","19:00"],"29":["06:52","08:22","12:32","14:45","16:32","19:00"],"30":["06:52","08:22","12:32","14:46","16:33","19:00"],"31":["06:52","08:22","12:33","14:47","16:34","19:00"]}];
+
+  function toMin(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+  function addMin(t,n){ const tot=toMin(t)+n; return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0'); }
+  function iqamaTime(name, adhan){
+    const rule = IQAMA[name];
+    if(!rule) return null;
+    if(rule.startsWith('+')) return addMin(adhan, parseInt(rule));
+    return rule;
+  }
+
+  function loadPrayers(){
     const now = new Date();
-    document.getElementById('today-date').textContent = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-    document.getElementById('pclock-date').textContent = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    const m = now.getMonth();
+    const d = now.getDate();
+    const dayData = MAWAQIT_CAL[m] && MAWAQIT_CAL[m][String(d)];
+    if(!dayData) return;
+    const [fajr,,dhuhr,asr,maghrib,isha] = dayData;
+    const timings = {Fajr:fajr, Dhuhr:dhuhr, Asr:asr, Maghrib:maghrib, Isha:isha};
 
-    function updateClock() {
-      const t = new Date();
-      document.getElementById('live-clock').textContent =
-        String(t.getHours()).padStart(2,'0') + ':' +
-        String(t.getMinutes()).padStart(2,'0') + ':' +
-        String(t.getSeconds()).padStart(2,'0');
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+    // Update date line
+    const dateEl = document.getElementById('pt-date-line');
+    if(dateEl) dateEl.textContent = now.toLocaleDateString('en-DE',{weekday:'long',day:'numeric',month:'long'}) + ' — adhan and iqama times in Darmstadt.';
 
-    try {
-      document.getElementById('pclock-hijri').textContent =
-        new Intl.DateTimeFormat('en-TN-u-ca-islamic', {day:'numeric', month:'long', year:'numeric'}).format(now);
-    } catch(e) {}
+    // Current time in minutes
+    const nowMin = now.getHours()*60 + now.getMinutes();
 
-    const PRAYERS = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-    const IQAMA  = {Fajr:'06:30', Dhuhr:'13:00', Asr:'+10', Maghrib:'+3', Isha:'+5'};
-    // Prayer times from DOKDA's Mawaqit configuration (updated Nov 2026)
-    // Format: [Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha] for each day of each month
-    const MAWAQIT_CAL = [{"1":["06:52","08:22","12:34","14:48","16:35","19:00"],"2":["06:52","08:22","12:34","14:49","16:36","19:00"],"3":["06:52","08:22","12:35","14:50","16:37","19:00"],"4":["06:51","08:21","12:35","14:51","16:38","19:00"],"5":["06:51","08:21","12:36","14:52","16:39","19:00"],"6":["06:51","08:21","12:36","14:53","16:40","19:00"],"7":["06:51","08:21","12:37","14:54","16:41","19:00"],"8":["06:50","08:20","12:37","14:56","16:42","19:00"],"9":["06:50","08:20","12:37","14:57","16:44","19:00"],"10":["06:49","08:19","12:38","14:58","16:45","19:00"],"11":["06:49","08:19","12:38","14:59","16:46","19:00"],"12":["06:48","08:18","12:39","15:01","16:48","19:00"],"13":["06:48","08:18","12:39","15:02","16:49","19:00"],"14":["06:47","08:17","12:39","15:04","16:51","19:00"],"15":["06:46","08:16","12:40","15:05","16:52","19:00"],"16":["06:46","08:16","12:40","15:06","16:54","19:00"],"17":["06:45","08:15","12:40","15:08","16:55","19:00"],"18":["06:44","08:14","12:41","15:09","16:57","19:00"],"19":["06:43","08:13","12:41","15:11","16:58","19:00"],"20":["06:42","08:12","12:41","15:12","17:00","19:00"],"21":["06:41","08:11","12:42","15:14","17:01","19:00"],"22":["06:40","08:10","12:42","15:16","17:03","19:00"],"23":["06:39","08:09","12:42","15:17","17:05","19:00"],"24":["06:38","08:08","12:42","15:19","17:06","19:00"],"25":["06:37","08:07","12:43","15:20","17:08","19:00"],"26":["06:35","08:05","12:43","15:22","17:09","19:00"],"27":["06:34","08:04","12:43","15:23","17:11","19:00"],"28":["06:33","08:03","12:43","15:25","17:13","19:00"],"29":["06:32","08:02","12:44","15:27","17:15","19:00"],"30":["06:30","08:00","12:44","15:28","17:16","19:00"],"31":["06:29","07:59","12:44","15:30","17:18","19:00"]},{"1":["06:28","07:58","12:44","15:32","17:20","19:00"],"2":["06:26","07:56","12:44","15:33","17:21","19:00"],"3":["06:25","07:55","12:44","15:35","17:23","19:00"],"4":["06:24","07:54","12:44","15:36","17:25","19:00"],"5":["06:22","07:52","12:44","15:38","17:27","19:00"],"6":["06:20","07:50","12:45","15:40","17:29","19:00"],"7":["06:18","07:48","12:45","15:41","17:30","19:00"],"8":["06:17","07:47","12:45","15:43","17:32","19:02"],"9":["06:15","07:45","12:45","15:45","17:33","19:03"],"10":["06:13","07:43","12:45","15:46","17:35","19:05"],"11":["06:12","07:42","12:45","15:48","17:37","19:07"],"12":["06:10","07:40","12:45","15:50","17:39","19:09"],"13":["06:08","07:38","12:45","15:51","17:40","19:10"],"14":["06:06","07:36","12:45","15:53","17:42","19:12"],"15":["06:05","07:35","12:45","15:54","17:44","19:14"],"16":["06:03","07:33","12:45","15:56","17:46","19:16"],"17":["06:01","07:31","12:44","15:58","17:47","19:17"],"18":["05:59","07:29","12:44","15:59","17:49","19:19"],"19":["05:57","07:27","12:44","16:01","17:51","19:21"],"20":["05:55","07:25","12:44","16:02","17:52","19:22"],"21":["05:53","07:23","12:44","16:04","17:54","19:24"],"22":["05:52","07:22","12:44","16:05","17:56","19:26"],"23":["05:50","07:20","12:44","16:07","17:58","19:28"],"24":["05:48","07:18","12:44","16:08","17:59","19:29"],"25":["05:46","07:16","12:44","16:10","18:01","19:31"],"26":["05:44","07:14","12:43","16:11","18:03","19:33"],"27":["05:42","07:12","12:43","16:13","18:04","19:34"],"28":["05:40","07:10","12:43","16:14","18:06","19:36"],"29":["05:38","07:08","12:43","16:16","18:08","19:38"]},{"1":["05:36","07:06","12:43","16:16","18:09","19:39"],"2":["05:33","07:03","12:43","16:17","18:11","19:41"],"3":["05:31","07:01","12:42","16:19","18:13","19:43"],"4":["05:29","06:59","12:42","16:20","18:14","19:44"],"5":["05:27","06:57","12:42","16:22","18:16","19:46"],"6":["05:25","06:55","12:42","16:23","18:18","19:48"],"7":["05:23","06:53","12:42","16:25","18:19","19:49"],"8":["05:21","06:51","12:41","16:26","18:21","19:51"],"9":["05:19","06:49","12:41","16:27","18:23","19:53"],"10":["05:17","06:47","12:41","16:29","18:24","19:54"],"11":["05:14","06:44","12:41","16:30","18:26","19:56"],"12":["05:12","06:42","12:40","16:31","18:27","19:57"],"13":["05:10","06:40","12:40","16:33","18:29","19:59"],"14":["05:08","06:38","12:40","16:34","18:31","20:01"],"15":["05:06","06:36","12:39","16:35","18:32","20:02"],"16":["05:04","06:34","12:39","16:37","18:34","20:04"],"17":["05:01","06:31","12:39","16:38","18:36","20:06"],"18":["04:59","06:29","12:39","16:39","18:37","20:07"],"19":["04:57","06:27","12:38","16:41","18:39","20:09"],"20":["04:55","06:25","12:38","16:42","18:40","20:10"],"21":["04:53","06:23","12:38","16:43","18:42","20:12"],"22":["04:51","06:21","12:37","16:44","18:44","20:14"],"23":["04:48","06:18","12:37","16:46","18:45","20:15"],"24":["04:46","06:16","12:37","16:47","18:47","20:17"],"25":["04:44","06:14","12:36","16:48","18:48","20:18"],"26":["04:42","06:12","12:36","16:49","18:50","20:20"],"27":["04:40","06:10","12:36","16:50","18:51","20:21"],"28":["04:37","06:07","12:36","16:52","18:53","20:23"],"29":["05:35","07:05","13:35","17:53","19:55","21:25"],"30":["05:33","07:03","13:35","17:54","19:56","21:26"],"31":["05:31","07:01","13:35","17:55","19:58","21:28"]},{"1":["05:29","06:59","13:34","17:56","19:59","21:29"],"2":["05:27","06:57","13:34","17:58","20:01","21:31"],"3":["05:24","06:54","13:34","17:59","20:03","21:33"],"4":["05:22","06:52","13:33","18:00","20:04","21:34"],"5":["05:20","06:50","13:33","18:01","20:06","21:36"],"6":["05:18","06:48","13:33","18:02","20:07","21:37"],"7":["05:16","06:46","13:33","18:03","20:09","21:39"],"8":["05:14","06:44","13:32","18:04","20:10","21:40"],"9":["05:12","06:42","13:32","18:05","20:12","21:42"],"10":["05:09","06:39","13:32","18:06","20:14","21:44"],"11":["05:07","06:37","13:32","18:08","20:15","21:45"],"12":["05:05","06:35","13:31","18:09","20:17","21:47"],"13":["05:03","06:33","13:31","18:10","20:18","21:48"],"14":["05:01","06:31","13:31","18:11","20:20","21:50"],"15":["04:59","06:29","13:31","18:12","20:21","21:51"],"16":["04:57","06:27","13:30","18:13","20:23","21:53"],"17":["04:55","06:25","13:30","18:14","20:25","21:55"],"18":["04:53","06:23","13:30","18:15","20:26","21:56"],"19":["04:51","06:21","13:30","18:16","20:28","21:58"],"20":["04:49","06:19","13:29","18:17","20:29","21:59"],"21":["04:47","06:17","13:29","18:18","20:31","22:01"],"22":["04:45","06:15","13:29","18:19","20:32","22:02"],"23":["04:43","06:13","13:29","18:20","20:34","22:04"],"24":["04:41","06:11","13:29","18:21","20:36","22:06"],"25":["04:39","06:09","13:28","18:22","20:37","22:07"],"26":["04:37","06:07","13:28","18:23","20:39","22:09"],"27":["04:36","06:06","13:28","18:24","20:40","22:10"],"28":["04:34","06:04","13:28","18:25","20:42","22:12"],"29":["04:32","06:02","13:28","18:26","20:43","22:13"],"30":["04:30","06:00","13:28","18:27","20:45","22:15"]},{"1":["04:28","05:58","13:28","18:28","20:46","22:16"],"2":["04:27","05:57","13:27","18:29","20:48","22:18"],"3":["04:25","05:55","13:27","18:30","20:49","22:19"],"4":["04:23","05:53","13:27","18:30","20:51","22:21"],"5":["04:21","05:51","13:27","18:31","20:53","22:23"],"6":["04:20","05:50","13:27","18:32","20:54","22:24"],"7":["04:18","05:48","13:27","18:33","20:56","22:26"],"8":["04:16","05:46","13:27","18:34","20:57","22:27"],"9":["04:15","05:45","13:27","18:35","20:58","22:28"],"10":["04:13","05:43","13:27","18:36","21:00","22:30"],"11":["04:12","05:42","13:27","18:37","21:01","22:31"],"12":["04:10","05:40","13:27","18:38","21:03","22:33"],"13":["04:09","05:39","13:27","18:38","21:04","22:34"],"14":["04:07","05:37","13:27","18:39","21:06","22:36"],"15":["04:06","05:36","13:27","18:40","21:07","22:37"],"16":["04:05","05:35","13:27","18:41","21:09","22:39"],"17":["04:03","05:33","13:27","18:42","21:10","22:40"],"18":["04:02","05:32","13:27","18:43","21:11","22:41"],"19":["04:01","05:31","13:27","18:43","21:13","22:43"],"20":["04:00","05:30","13:27","18:44","21:14","22:44"],"21":["03:58","05:28","13:27","18:45","21:15","22:45"],"22":["03:57","05:27","13:27","18:46","21:17","22:47"],"23":["03:56","05:26","13:27","18:47","21:18","22:48"],"24":["03:55","05:25","13:27","18:48","21:19","22:49"],"25":["03:54","05:24","13:27","18:49","21:20","22:50"],"26":["03:53","05:23","13:27","18:49","21:21","22:51"],"27":["03:52","05:22","13:27","18:50","21:23","22:53"],"28":["03:51","05:21","13:28","18:50","21:24","22:54"],"29":["03:50","05:20","13:28","18:51","21:25","22:55"],"30":["03:49","05:19","13:28","18:51","21:26","22:56"],"31":["03:49","05:19","13:28","18:52","21:27","22:57"]},{"1":["03:48","05:18","13:29","18:53","21:28","22:58"],"2":["03:47","05:17","13:29","18:53","21:29","22:59"],"3":["03:47","05:17","13:29","18:54","21:30","23:00"],"4":["03:46","05:16","13:29","18:54","21:31","23:01"],"5":["03:45","05:15","13:29","18:55","21:32","23:02"],"6":["03:45","05:15","13:30","18:56","21:33","23:03"],"7":["03:44","05:14","13:30","18:56","21:33","23:03"],"8":["03:44","05:14","13:30","18:57","21:34","23:04"],"9":["03:44","05:14","13:30","18:57","21:35","23:05"],"10":["03:43","05:13","13:30","18:58","21:36","23:06"],"11":["03:43","05:13","13:30","18:58","21:36","23:06"],"12":["03:43","05:13","13:30","18:58","21:37","23:07"],"13":["03:43","05:13","13:30","18:59","21:37","23:07"],"14":["03:43","05:13","13:31","18:59","21:38","23:08"],"15":["03:42","05:12","13:31","19:00","21:38","23:08"],"16":["03:42","05:12","13:31","19:00","21:39","23:09"],"17":["03:42","05:12","13:31","19:00","21:39","23:09"],"18":["03:43","05:13","13:31","19:01","21:40","23:10"],"19":["03:43","05:13","13:32","19:01","21:40","23:10"],"20":["03:43","05:13","13:32","19:01","21:40","23:10"],"21":["03:43","05:13","13:32","19:01","21:40","23:10"],"22":["03:43","05:13","13:32","19:02","21:40","23:10"],"23":["03:44","05:14","13:32","19:02","21:41","23:11"],"24":["03:44","05:14","13:33","19:02","21:41","23:11"],"25":["03:44","05:14","13:33","19:02","21:41","23:11"],"26":["03:45","05:15","13:33","19:02","21:41","23:11"],"27":["03:45","05:15","13:33","19:02","21:41","23:11"],"28":["03:46","05:16","13:34","19:02","21:40","23:10"],"29":["03:46","05:16","13:34","19:02","21:40","23:10"],"30":["03:47","05:17","13:34","19:02","21:40","23:10"]},{"1":["03:48","05:18","13:34","19:02","21:40","23:10"],"2":["03:48","05:18","13:34","19:02","21:39","23:09"],"3":["03:49","05:19","13:35","19:02","21:39","23:09"],"4":["03:50","05:20","13:35","19:01","21:38","23:08"],"5":["03:50","05:20","13:35","19:01","21:38","23:08"],"6":["03:51","05:21","13:35","19:01","21:37","23:07"],"7":["03:52","05:22","13:35","19:01","21:37","23:07"],"8":["03:53","05:23","13:35","19:01","21:36","23:06"],"9":["03:54","05:24","13:36","19:01","21:36","23:06"],"10":["03:55","05:25","13:36","19:00","21:35","23:05"],"11":["03:56","05:26","13:36","19:00","21:34","23:04"],"12":["03:57","05:27","13:36","19:00","21:33","23:03"],"13":["03:58","05:28","13:36","19:00","21:32","23:02"],"14":["03:59","05:29","13:36","18:59","21:32","23:02"],"15":["04:00","05:30","13:36","18:59","21:31","23:01"],"16":["04:01","05:31","13:36","18:58","21:30","23:00"],"17":["04:03","05:33","13:36","18:58","21:29","22:59"],"18":["04:04","05:34","13:36","18:57","21:28","22:58"],"19":["04:05","05:35","13:36","18:57","21:27","22:57"],"20":["04:06","05:36","13:36","18:56","21:25","22:55"],"21":["04:07","05:37","13:36","18:55","21:24","22:54"],"22":["04:09","05:39","13:36","18:55","21:23","22:53"],"23":["04:10","05:40","13:36","18:54","21:22","22:52"],"24":["04:11","05:41","13:36","18:53","21:20","22:50"],"25":["04:13","05:43","13:36","18:53","21:19","22:49"],"26":["04:14","05:44","13:36","18:52","21:18","22:48"],"27":["04:15","05:45","13:36","18:51","21:16","22:46"],"28":["04:17","05:47","13:36","18:50","21:15","22:45"],"29":["04:18","05:48","13:36","18:49","21:14","22:44"],"30":["04:19","05:49","13:36","18:48","21:12","22:42"],"31":["04:21","05:51","13:36","18:48","21:11","22:41"]},{"1":["04:22","05:52","13:36","18:47","21:09","22:39"],"2":["04:24","05:54","13:36","18:46","21:07","22:37"],"3":["04:25","05:55","13:36","18:45","21:06","22:36"],"4":["04:27","05:57","13:36","18:44","21:04","22:34"],"5":["04:28","05:58","13:36","18:43","21:03","22:33"],"6":["04:29","05:59","13:36","18:42","21:01","22:31"],"7":["04:31","06:01","13:36","18:40","20:59","22:29"],"8":["04:32","06:02","13:36","18:39","20:57","22:27"],"9":["04:34","06:04","13:35","18:38","20:56","22:26"],"10":["04:35","06:05","13:35","18:37","20:54","22:24"],"11":["04:37","06:07","13:35","18:36","20:52","22:22"],"12":["04:38","06:08","13:35","18:35","20:50","22:20"],"13":["04:40","06:10","13:35","18:33","20:48","22:18"],"14":["04:41","06:11","13:35","18:32","20:47","22:17"],"15":["04:43","06:13","13:35","18:31","20:45","22:15"],"16":["04:44","06:14","13:34","18:29","20:43","22:13"],"17":["04:46","06:16","13:34","18:28","20:41","22:11"],"18":["04:47","06:17","13:34","18:27","20:39","22:09"],"19":["04:49","06:19","13:34","18:25","20:37","22:07"],"20":["04:50","06:20","13:34","18:24","20:35","22:05"],"21":["04:52","06:22","13:34","18:22","20:33","22:03"],"22":["04:53","06:23","13:33","18:21","20:31","22:01"],"23":["04:55","06:25","13:33","18:20","20:29","21:59"],"24":["04:56","06:26","13:33","18:18","20:27","21:57"],"25":["04:58","06:28","13:33","18:17","20:25","21:55"],"26":["04:59","06:29","13:32","18:15","20:23","21:53"],"27":["05:01","06:31","13:32","18:13","20:21","21:51"],"28":["05:02","06:32","13:32","18:12","20:19","21:49"],"29":["05:04","06:34","13:31","18:10","20:16","21:46"],"30":["05:05","06:35","13:31","18:09","20:14","21:44"],"31":["05:07","06:37","13:31","18:07","20:12","21:42"]},{"1":["05:08","06:38","13:30","18:05","20:10","21:40"],"2":["05:10","06:40","13:30","18:04","20:08","21:38"],"3":["05:11","06:41","13:30","18:02","20:06","21:36"],"4":["05:13","06:43","13:29","18:00","20:04","21:34"],"5":["05:14","06:44","13:29","17:59","20:02","21:32"],"6":["05:16","06:46","13:29","17:57","19:59","21:29"],"7":["05:17","06:47","13:28","17:55","19:57","21:27"],"8":["05:19","06:49","13:28","17:54","19:55","21:25"],"9":["05:20","06:50","13:28","17:52","19:53","21:23"],"10":["05:22","06:52","13:27","17:50","19:51","21:21"],"11":["05:23","06:53","13:27","17:48","19:48","21:18"],"12":["05:25","06:55","13:27","17:46","19:46","21:16"],"13":["05:26","06:56","13:26","17:45","19:44","21:14"],"14":["05:28","06:58","13:26","17:43","19:42","21:12"],"15":["05:29","06:59","13:26","17:41","19:40","21:10"],"16":["05:31","07:01","13:25","17:39","19:37","21:07"],"17":["05:32","07:02","13:25","17:37","19:35","21:05"],"18":["05:34","07:04","13:25","17:35","19:33","21:03"],"19":["05:35","07:05","13:24","17:34","19:31","21:01"],"20":["05:37","07:07","13:24","17:32","19:29","20:59"],"21":["05:38","07:08","13:24","17:30","19:26","20:56"],"22":["05:40","07:10","13:23","17:28","19:24","20:54"],"23":["05:41","07:11","13:23","17:26","19:22","20:52"],"24":["05:43","07:13","13:22","17:24","19:20","20:50"],"25":["05:44","07:14","13:22","17:22","19:17","20:47"],"26":["05:46","07:16","13:22","17:20","19:15","20:45"],"27":["05:47","07:17","13:21","17:18","19:13","20:43"],"28":["05:49","07:19","13:21","17:17","19:11","20:41"],"29":["05:50","07:20","13:21","17:15","19:09","20:39"],"30":["05:52","07:22","13:20","17:13","19:07","20:37"]},{"1":["05:53","07:23","13:19","17:11","19:04","20:34"],"2":["05:55","07:25","13:19","17:09","19:02","20:32"],"3":["05:56","07:26","13:19","17:07","19:00","20:30"],"4":["05:58","07:28","13:18","17:05","18:58","20:28"],"5":["06:00","07:30","13:18","17:03","18:56","20:26"],"6":["06:01","07:31","13:18","17:01","18:54","20:24"],"7":["06:03","07:33","13:17","16:59","18:51","20:21"],"8":["06:04","07:34","13:17","16:57","18:49","20:19"],"9":["06:06","07:36","13:17","16:55","18:47","20:17"],"10":["06:07","07:37","13:17","16:54","18:45","20:15"],"11":["06:09","07:39","13:16","16:52","18:43","20:13"],"12":["06:11","07:41","13:16","16:50","18:41","20:11"],"13":["06:12","07:42","13:16","16:48","18:39","20:09"],"14":["06:14","07:44","13:16","16:46","18:37","20:07"],"15":["06:15","07:45","13:15","16:44","18:35","20:05"],"16":["06:17","07:47","13:15","16:42","18:33","20:03"],"17":["06:19","07:49","13:15","16:40","18:31","20:01"],"18":["06:20","07:50","13:15","16:39","18:29","19:59"],"19":["06:22","07:52","13:15","16:37","18:27","19:57"],"20":["06:23","07:53","13:14","16:35","18:25","19:55"],"21":["06:25","07:55","13:14","16:33","18:23","19:53"],"22":["06:27","07:57","13:14","16:31","18:21","19:51"],"23":["06:28","07:58","13:14","16:29","18:19","19:49"],"24":["06:30","08:00","13:14","16:27","18:17","19:47"],"25":["05:32","07:02","12:14","15:26","17:15","19:00"],"26":["05:33","07:03","12:14","15:24","17:13","19:00"],"27":["05:35","07:05","12:14","15:23","17:12","19:00"],"28":["05:37","07:07","12:14","15:21","17:10","19:00"],"29":["05:38","07:08","12:13","15:19","17:08","19:00"],"30":["05:40","07:10","12:13","15:17","17:06","19:00"],"31":["05:42","07:12","12:13","15:16","17:04","19:00"]},{"1":["05:43","07:13","12:13","15:14","17:03","19:00"],"2":["05:45","07:15","12:13","15:13","17:01","19:00"],"3":["05:47","07:17","12:13","15:11","16:59","19:00"],"4":["05:48","07:18","12:13","15:09","16:58","19:00"],"5":["05:50","07:20","12:13","15:08","16:56","19:00"],"6":["05:52","07:22","12:13","15:06","16:55","19:00"],"7":["05:53","07:23","12:13","15:05","16:53","19:00"],"8":["05:55","07:25","12:14","15:03","16:51","19:00"],"9":["05:57","07:27","12:14","15:02","16:50","19:00"],"10":["05:58","07:28","12:14","15:01","16:49","19:00"],"11":["06:00","07:30","12:14","14:59","16:47","19:00"],"12":["06:02","07:32","12:14","14:58","16:46","19:00"],"13":["06:03","07:33","12:14","14:57","16:44","19:00"],"14":["06:05","07:35","12:14","14:55","16:43","19:00"],"15":["06:06","07:36","12:14","14:54","16:42","19:00"],"16":["06:08","07:38","12:15","14:53","16:41","19:00"],"17":["06:10","07:40","12:15","14:52","16:39","19:00"],"18":["06:11","07:41","12:15","14:51","16:38","19:00"],"19":["06:13","07:43","12:15","14:50","16:37","19:00"],"20":["06:14","07:44","12:15","14:49","16:36","19:00"],"21":["06:16","07:46","12:16","14:48","16:35","19:00"],"22":["06:18","07:48","12:16","14:47","16:34","19:00"],"23":["06:19","07:49","12:16","14:46","16:33","19:00"],"24":["06:21","07:51","12:17","14:45","16:32","19:00"],"25":["06:22","07:52","12:17","14:44","16:31","19:00"],"26":["06:23","07:53","12:17","14:43","16:31","19:00"],"27":["06:25","07:55","12:18","14:42","16:30","19:00"],"28":["06:26","07:56","12:18","14:42","16:29","19:00"],"29":["06:28","07:58","12:18","14:41","16:28","19:00"],"30":["06:29","07:59","12:19","14:41","16:28","19:00"]},{"1":["06:30","08:00","12:19","14:40","16:27","19:00"],"2":["06:32","08:02","12:19","14:39","16:27","19:00"],"3":["06:33","08:03","12:20","14:39","16:26","19:00"],"4":["06:34","08:04","12:20","14:39","16:26","19:00"],"5":["06:35","08:05","12:21","14:38","16:25","19:00"],"6":["06:37","08:07","12:21","14:38","16:25","19:00"],"7":["06:38","08:08","12:21","14:38","16:25","19:00"],"8":["06:39","08:09","12:22","14:37","16:25","19:00"],"9":["06:40","08:10","12:22","14:37","16:24","19:00"],"10":["06:41","08:11","12:23","14:37","16:24","19:00"],"11":["06:42","08:12","12:23","14:37","16:24","19:00"],"12":["06:43","08:13","12:24","14:37","16:24","19:00"],"13":["06:44","08:14","12:24","14:37","16:24","19:00"],"14":["06:45","08:15","12:25","14:37","16:24","19:00"],"15":["06:45","08:15","12:25","14:37","16:25","19:00"],"16":["06:46","08:16","12:26","14:38","16:25","19:00"],"17":["06:47","08:17","12:26","14:38","16:25","19:00"],"18":["06:48","08:18","12:27","14:38","16:25","19:00"],"19":["06:48","08:18","12:27","14:39","16:26","19:00"],"20":["06:49","08:19","12:28","14:39","16:26","19:00"],"21":["06:49","08:19","12:28","14:39","16:27","19:00"],"22":["06:50","08:20","12:29","14:40","16:27","19:00"],"23":["06:50","08:20","12:29","14:40","16:28","19:00"],"24":["06:51","08:21","12:30","14:41","16:29","19:00"],"25":["06:51","08:21","12:30","14:42","16:29","19:00"],"26":["06:51","08:21","12:31","14:42","16:30","19:00"],"27":["06:51","08:21","12:31","14:43","16:31","19:00"],"28":["06:52","08:22","12:32","14:44","16:32","19:00"],"29":["06:52","08:22","12:32","14:45","16:32","19:00"],"30":["06:52","08:22","12:32","14:46","16:33","19:00"],"31":["06:52","08:22","12:33","14:47","16:34","19:00"]}];
-
-    function loadPrayers() {
-      const m = now.getMonth(); // 0-based
-      const d = now.getDate();  // 1-based
-      const dayData = MAWAQIT_CAL[m][String(d)];
-      if (!dayData) {
-        document.getElementById('prayer-times-row').innerHTML = '<div class="pt-loading">Could not load prayer times.</div>';
-        return;
-      }
-      const [fajr, sunrise, dhuhr, asr, maghrib, isha] = dayData;
-      const timings = { Fajr: fajr, Dhuhr: dhuhr, Asr: asr, Maghrib: maghrib, Isha: isha };
-      const [sh, sm] = sunrise.split(':').map(Number);
-      document.getElementById('pt-Sunrise').textContent =
-        `${sh%12||12}:${String(sm).padStart(2,'0')} ${sh>=12?'PM':'AM'}`;
-      const nowMins = now.getHours()*60 + now.getMinutes();
-      let nextPrayer = null, nextMins = Infinity;
-      PRAYERS.forEach(p => {
-        const [h,m2] = timings[p].split(':').map(Number);
-        const mins = h*60+m2;
-        if (mins > nowMins && mins < nextMins) { nextMins = mins; nextPrayer = p; }
-      });
-      document.getElementById('prayer-times-row').innerHTML = PRAYERS.map(p => {
-        const [h,m2] = timings[p].split(':').map(Number);
-        const fmt = `${h%12||12}:${String(m2).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
-        return `<div class="pt-card${p===nextPrayer?' active':''}">
-          <div class="pt-name">${p}</div>
-          <div class="pt-time">${fmt}</div>
-          <div class="pt-iqama">${IQAMA[p]}</div>
-        </div>`;
-      }).join('');
-    }
-    loadPrayers();
-
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Service Worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-
-    // PWA Install Banner — Android + iOS
-    (function() {
-      const banner = document.getElementById('install-banner');
-      const modal  = document.getElementById('ios-modal');
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-      const dismissed = localStorage.getItem('pwa-dismissed');
-      if (isStandalone || dismissed) return;
-
-      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      const isMobile = /mobile|android/i.test(navigator.userAgent) || isIOS;
-      if (!isMobile) return;
-
-      let deferredPrompt = null;
-
-      if (isIOS) {
-        banner.style.display = 'flex';
-        document.getElementById('install-btn').addEventListener('click', () => {
-          modal.style.display = 'flex';
-        });
-        // close modal when tapping backdrop
-        modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
-      } else {
-        window.addEventListener('beforeinstallprompt', e => {
-          e.preventDefault();
-          deferredPrompt = e;
-          banner.style.display = 'flex';
-        });
-        document.getElementById('install-btn').addEventListener('click', async () => {
-          if (!deferredPrompt) return;
-          deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          banner.style.display = 'none';
-        });
-        window.addEventListener('appinstalled', () => { banner.style.display = 'none'; });
-      }
-
-      document.getElementById('install-dismiss').addEventListener('click', () => {
-        banner.style.display = 'none';
-        localStorage.setItem('pwa-dismissed', '1');
-      });
-    })();
-
-    // Animated counters
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.querySelectorAll('.counter-num').forEach(el => {
-          const target = parseInt(el.dataset.target);
-          const suffix = el.textContent.includes('+') ? '+' : '';
-          let current = 0;
-          const step = Math.max(1, Math.floor(target / 40));
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) { current = target; clearInterval(timer); }
-            el.textContent = current + suffix;
-          }, 30);
-        });
-        counterObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.counters-section').forEach(el => counterObserver.observe(el));
-
-    // 3D card tilt on mouse move
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width  - 0.5;
-        const y = (e.clientY - r.top)  / r.height - 0.5;
-        card.classList.add('tilting');
-        card.style.transform = `perspective(600px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-8px) scale(1.02)`;
-        card.style.boxShadow = `${-x * 12}px ${-y * 12}px 40px rgba(8,85,115,0.18)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.classList.remove('tilting');
-        card.style.transform = '';
-        card.style.boxShadow = '';
-      });
+    // Find next prayer
+    let nextName = null, nextMin = Infinity;
+    PRAYERS.forEach(name => {
+      const t = timings[name];
+      const tMin = toMin(t);
+      document.getElementById('pt-'+name).textContent = t;
+      const iq = iqamaTime(name, t);
+      const iqEl = document.getElementById('piq-'+name);
+      if(iq && iqEl) iqEl.textContent = 'Iqama ' + iq;
+      if(tMin > nowMin && tMin < nextMin){ nextMin = tMin; nextName = name; }
     });
 
-    // Cursor glow on counter numbers
-    document.querySelectorAll('.counter-num').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        el.style.filter = 'drop-shadow(0 0 16px rgba(57,181,74,0.6))';
+    if(nextName){
+      document.getElementById('pt-cell-'+nextName).classList.add('is-next');
+    }
+
+    // Countdown
+    function tick(){
+      const n = new Date();
+      const nMin = n.getHours()*60 + n.getMinutes();
+      const nSec = nMin*60 + n.getSeconds();
+      let nearest = null, diff = Infinity;
+      PRAYERS.forEach(name => {
+        const tMin = toMin(timings[name]);
+        const tSec = tMin*60;
+        if(tSec > nSec && tSec - nSec < diff){ diff = tSec-nSec; nearest = name; }
       });
-      el.addEventListener('mouseleave', () => {
-        el.style.filter = 'drop-shadow(0 2px 8px rgba(57,181,74,0.3))';
-      });
-    });
-
-    // Scroll progress bar
-    const scrollBar = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-      scrollBar.style.width = Math.min(pct, 100) + '%';
-    }, { passive: true });
-
-    // Scroll to top button
-    const scrollTopBtn = document.getElementById('scroll-top');
-    window.addEventListener('scroll', () => {
-      scrollTopBtn.classList.toggle('visible', window.scrollY > 320);
-    }, { passive: true });
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Next prayer countdown
-    (function() {
-      const banner = document.getElementById('next-prayer-banner');
-      const nameEl = document.getElementById('next-prayer-name');
-      const timerEl = document.getElementById('next-prayer-countdown');
-      const prayers2 = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-      const m2 = now.getMonth(), d2 = now.getDate();
-      const dayData2 = MAWAQIT_CAL[m2] && MAWAQIT_CAL[m2][String(d2)];
-      if (!dayData2) return;
-      const [fajr2,,dhuhr2,asr2,maghrib2,isha2] = dayData2;
-      const timings2 = { Fajr: fajr2, Dhuhr: dhuhr2, Asr: asr2, Maghrib: maghrib2, Isha: isha2 };
-      function getNextPrayer() {
-        const t = new Date();
-        const nowM = t.getHours()*60 + t.getMinutes();
-        for (const p of prayers2) {
-          const [h,mn] = timings2[p].split(':').map(Number);
-          if (h*60+mn > nowM) return { name: p, h, mn };
-        }
-        return null;
+      const lineEl = document.getElementById('next-prayer-line');
+      if(nearest && lineEl){
+        lineEl.style.display = '';
+        document.getElementById('next-prayer-name').textContent = nearest;
+        const h = Math.floor(diff/3600), mm = Math.floor((diff%3600)/60), ss = diff%60;
+        document.getElementById('next-prayer-cd').textContent = (h>0?h+'h ':'') + String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';
       }
-      function tick() {
-        const next = getNextPrayer();
-        if (!next) { banner.style.display = 'none'; return; }
-        const t = new Date();
-        let diff = (next.h*60+next.mn)*60 - (t.getHours()*3600 + t.getMinutes()*60 + t.getSeconds());
-        if (diff <= 0) { banner.style.display = 'none'; return; }
-        const hh = Math.floor(diff/3600);
-        diff %= 3600;
-        const mm = Math.floor(diff/60);
-        const ss = diff % 60;
-        nameEl.textContent = next.name;
-        timerEl.textContent = (hh > 0 ? hh + ':' : '') + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
-        banner.style.display = 'flex';
-      }
-      tick();
-      setInterval(tick, 1000);
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
 
-      // Footer prayer times mini
-      prayers2.forEach(p => {
-        const el = document.getElementById('fpm-' + p);
-        if (!el) return;
-        const [h,mn] = timings2[p].split(':').map(Number);
-        const fmt = `${h%12||12}:${String(mn).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
-        el.textContent = fmt;
-        const nowM = now.getHours()*60 + now.getMinutes();
-        const next2 = getNextPrayer();
-        if (next2 && next2.name === p) el.classList.add('active');
-      });
-    })();
-  </script>
+  document.addEventListener('DOMContentLoaded', loadPrayers);
+})();
+</script>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
