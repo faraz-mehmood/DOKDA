@@ -46,8 +46,8 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
   content: ''; position: absolute; bottom: 4px; left: 50%; width: 0; height: 2px;
   background: var(--green); transition: width 0.3s ease, left 0.3s ease; border-radius: 2px;
 }
-.nav-links a:hover::after, .nav-links a.active::after { width: 50%; left: 25%; }
-.nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,0.1); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 60%; left: 20%; }
+.nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,0.15); font-weight: 700; }
 .btn-donate-nav {
   background: linear-gradient(135deg, var(--green), #2ecc71) !important;
   color: white !important; font-weight: 700; border-radius: 8px !important;
@@ -72,7 +72,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
 }
 .hero::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(4,25,36,0.25) 0%, rgba(4,25,36,0.15) 45%, rgba(4,25,36,0.75) 100%);
+  background: linear-gradient(180deg, rgba(4,25,36,0.50) 0%, rgba(4,25,36,0.45) 45%, rgba(4,25,36,0.82) 100%);
   z-index: 1;
 }
 .hero:hover .hero-bg { transform: scale(1.1); }
@@ -183,7 +183,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
 .pt-time { font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 0.2rem; }
 .pt-iqama { font-size: 0.85rem; color: var(--green); font-weight: 600; }
 .pt-loading { color: rgba(255,255,255,0.5); padding: 2rem; text-align: center; grid-column: 1/-1; }
-.date-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-left: 0.5rem; }
+.date-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-left: 0.5rem; white-space: nowrap; }
 .prayer-note { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; }
 
 /* ===== COUNTERS ===== */
