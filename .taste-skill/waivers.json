@@ -1,0 +1,7 @@
+[
+  {
+    "check": "phone-number",
+    "target": "div.grid > div.span-4.start-9 > p:nth-of-type(3) > a.link \"https://wa.me/4915753814555\"",
+    "reason": "The brief gives the WhatsApp number (+49 157 53814555) as the community's contact method; the user explicitly requested the WhatsApp FAB and footer link; this is the organisation's real published contact"
+  }
+]
