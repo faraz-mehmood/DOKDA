@@ -126,6 +126,34 @@
     .guides-index{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;}
     .guides-index h3{font-size:1.3rem;font-weight:800;color:var(--blue-deeper);margin-bottom:1.5rem;text-align:center;}
     #page-guides{background:#F3FAFD;}
+
+    /* Membership styles for embedded section */
+    .membership-section{padding:3.5rem 2rem;}
+    .membership-section .container{max-width:920px;margin:0 auto;}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:0;}
+    .step-card{background:white;border-radius:var(--radius);padding:1.75rem 1.5rem;box-shadow:var(--shadow);border-top:4px solid var(--blue);transition:transform .2s;}
+    .step-card:hover{transform:translateY(-3px);}
+    .step-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue-dark));color:white;font-weight:700;font-size:0.95rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+    .step-card h3{color:var(--blue-deeper);font-weight:700;margin-bottom:0.5rem;font-size:1rem;}
+    .step-card .step-de{font-size:0.8rem;color:var(--text-muted);font-style:italic;margin-bottom:0.5rem;}
+    .step-card p{color:var(--text-muted);font-size:0.9rem;line-height:1.6;}
+    .step-card a{color:var(--blue-dark);font-weight:600;text-decoration:none;}
+    .fee-banner{background:linear-gradient(135deg,#eaf7ea,#e4f4fa);border:2px solid var(--green);border-radius:var(--radius);padding:1.75rem 2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+    .fee-amount{font-size:2rem;font-weight:800;color:var(--green-dark);line-height:1;}
+    .fee-amount span{font-size:1rem;font-weight:400;color:var(--text-muted);}
+    .fee-note{font-size:0.88rem;color:var(--text-muted);margin-top:6px;line-height:1.6;}
+    .payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    .payment-card{background:white;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);border-left:5px solid var(--blue);}
+    .payment-card h3{color:var(--blue-deeper);font-weight:700;margin-bottom:1rem;}
+    .payment-row{margin-bottom:0.75rem;}
+    .payment-row label{display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+    .payment-row span{font-size:0.95rem;font-weight:600;color:var(--text);font-family:monospace;letter-spacing:0.03em;}
+    .mem-divider{height:2px;background:var(--bg2);border-radius:2px;margin:2.5rem 0;}
+    @media(max-width:600px){.payment-grid{grid-template-columns:1fr;}.fee-banner{flex-direction:column;text-align:center;}}
+
+    /* Override reveal for embedded sections — show immediately */
+    .embedded-page .reveal{opacity:1;transform:none;}
+    .embedded-page .reveal .card,.embedded-page .reveal .mgmt-card{opacity:1;transform:none;}
   </style>
 </head>
 <body>
