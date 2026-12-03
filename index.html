@@ -93,9 +93,9 @@
     @media(max-width:500px){.cal-cell{min-height:40px;font-size:0.75rem;}.cal-dot{width:6px;height:6px;}}
 
     /* Service card styles for embedded services section */
-    .services-section{padding:3.5rem 2rem;}
+    .services-section{padding:3.5rem 2rem;background:#eaf6fb;}
     .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:900px;margin:0 auto;}
-    .service-card{background:white;border-radius:var(--radius);padding:2.5rem 2rem;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.05);position:relative;overflow:hidden;transition:all .4s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;}
+    .service-card{background:#fff;border-radius:var(--radius);padding:2.5rem 2rem;box-shadow:0 4px 24px rgba(8,85,115,0.12);border:1px solid rgba(26,171,220,0.25);position:relative;overflow:hidden;transition:all .4s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;}
     .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--green),var(--blue),var(--green));background-size:200% 100%;animation:gradientShift 4s ease infinite;}
     .service-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,0.13);}
     .service-icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15);}
