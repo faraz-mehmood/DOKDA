@@ -444,11 +444,19 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Navbar: center on scroll
+    // Navbar: center on scroll + progressive scrollspy
     (function(){
       var navbar = document.querySelector('.navbar');
+      var navLinks = document.querySelectorAll('.nav-links a:not(.btn-donate-nav)');
+      var total = navLinks.length;
       function onScroll(){
-        navbar.classList.toggle('scrolled', window.scrollY > 60);
+        var scrolled = window.scrollY > 60;
+        navbar.classList.toggle('scrolled', scrolled);
+        var pct = (document.body.scrollHeight - window.innerHeight) > 0
+          ? window.scrollY / (document.body.scrollHeight - window.innerHeight)
+          : 0;
+        var idx = scrolled ? Math.min(Math.floor(pct * total), total - 1) : 0;
+        navLinks.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
       }
       window.addEventListener('scroll', onScroll, {passive:true});
       onScroll();
