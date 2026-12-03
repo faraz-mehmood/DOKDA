@@ -773,18 +773,24 @@
       }
       setActive('index.html');
 
-      // Watch homepage hero for "Home"
+      // Scrollspy: highlight whichever section's top is nearest to 1/3 down the viewport
+      var sections = [];
       var homeHero = document.querySelector('.hero');
-      if(homeHero) new IntersectionObserver(function(e){ if(e[0].isIntersecting) setActive('index.html'); },{threshold:0.1}).observe(homeHero);
-
-      // Watch each embedded page
+      if(homeHero) sections.push({el:homeHero, href:'index.html'});
       Object.keys(map).forEach(function(id){
         var el = document.getElementById(id);
-        if(!el) return;
-        new IntersectionObserver(function(entries){
-          if(entries[0].isIntersecting) setActive(map[id]);
-        },{threshold:0.15}).observe(el);
+        if(el) sections.push({el:el, href:map[id]});
       });
+      function updateActive(){
+        var trigger = window.scrollY + window.innerHeight * 0.35;
+        var active = sections[0];
+        for(var i=0;i<sections.length;i++){
+          if(sections[i].el.offsetTop <= trigger) active = sections[i];
+        }
+        setActive(active.href);
+      }
+      window.addEventListener('scroll', updateActive, {passive:true});
+      updateActive();
     })();
 
     // Calendar for embedded events section
