@@ -37,7 +37,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
 
 /* Embedded page sections */
 .embedded-page { border-top: 4px solid rgba(10,109,153,0.2); }
-.embedded-page .page-hero { background: linear-gradient(270deg,#042d3f,var(--blue-deeper),#0a6d99,var(--blue-deeper)); background-size:300% 100%; animation:gradientShift 8s ease infinite; color:#fff; padding:3rem 2rem 0; text-align:right; position:relative; }
+.embedded-page .page-hero { background: linear-gradient(270deg,#042d3f,var(--blue-deeper),#0a6d99,var(--blue-deeper)); background-size:300% 100%; animation:gradientShift 8s ease infinite; color:#fff; padding:3rem 2rem 0; text-align:left; position:relative; }
 .embedded-page .page-hero h1 { font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800; margin-bottom:0.5rem; }
 .embedded-page .page-hero p { font-size:1rem; opacity:0.85; margin-bottom:0; }
 .embedded-page .page-hero .hero-divider { display:block; margin-top:1.5rem; }
