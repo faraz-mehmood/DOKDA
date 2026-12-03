@@ -64,6 +64,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DOKDA" />
   <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    /* Guide card styles for embedded guides section */
+    .guide-card{display:flex;align-items:center;gap:1.25rem;background:white;border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 2px 14px rgba(8,85,115,0.08);border:1px solid rgba(26,171,220,0.15);margin-bottom:1rem;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .15s;}
+    .guide-card:hover{box-shadow:0 6px 24px rgba(8,85,115,0.14);transform:translateY(-2px);}
+    .guide-card.coming-soon{opacity:0.5;cursor:default;pointer-events:none;}
+    .guide-num{background:linear-gradient(135deg,var(--blue),var(--blue-deeper));color:white;border-radius:12px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;}
+    .guide-info{flex:1;}
+    .guide-info .g-label{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);margin-bottom:0.2rem;}
+    .guide-info .g-title{font-weight:700;font-size:1.02rem;color:var(--blue-deeper);margin-bottom:0.2rem;}
+    .guide-info .g-desc{font-size:0.85rem;color:#666;}
+    .guide-arrow{color:var(--blue);font-size:1.3rem;flex-shrink:0;}
+    .coming-badge{font-size:0.72rem;font-weight:700;background:#eee;color:#888;border-radius:20px;padding:0.2rem 0.6rem;flex-shrink:0;}
+    .guides-index{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;}
+    .guides-index h3{font-size:1.3rem;font-weight:800;color:var(--blue-deeper);margin-bottom:1.5rem;text-align:center;}
+  </style>
 </head>
 <body>
 
@@ -302,6 +317,257 @@
     </div>
   </section>
 
+  <!-- ═══════ EVENTS ═══════ -->
+  <div id="page-events" class="embedded-page">
+    <div class="page-hero">
+      <h1>Events &amp; Calendar</h1>
+      <p>Community gatherings, prayers and programmes at DOKDA</p>
+      <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+    </div>
+    <section class="calendar-section">
+      <div class="container">
+        <h2 class="section-title reveal">Community Calendar</h2>
+        <p class="section-sub reveal" style="text-align:center;color:var(--text-muted);margin-bottom:2rem;">Click any highlighted date to see what&rsquo;s on. Green = event day.</p>
+        <div class="cal-wrap reveal">
+          <div class="cal-legend">
+            <span class="leg-dot" style="background:#1b6b36;"></span>Cleaning
+            <span class="leg-dot" style="background:#c8860a;"></span>Ladies Gathering
+            <span class="leg-dot" style="background:#1055a0;"></span>Bangladeshi Ladies
+            <span class="leg-dot" style="background:#7b3ea8;"></span>Bangladeshi Men
+            <span class="leg-dot" style="background:#e07b00;"></span>Kids Session
+            <span class="leg-dot" style="background:#b83232;"></span>Student Support
+          </div>
+          <div class="cal-header">
+            <button class="cal-nav" id="cal-prev2">&#8249;</button>
+            <span class="cal-month-label" id="cal-label2"></span>
+            <button class="cal-nav" id="cal-next2">&#8250;</button>
+          </div>
+          <div class="cal-grid cal-days-header">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div class="cal-grid" id="cal-body2"></div>
+          <div class="cal-detail" id="cal-detail2" style="display:none;"></div>
+        </div>
+        <div class="reveal" style="margin-top:2rem;">
+          <h3 style="color:var(--blue-deeper);margin-bottom:1rem;font-size:1.1rem;">Regular Weekly &amp; Monthly Programme</h3>
+          <div class="schedule-list">
+            <div class="sched-item"><div class="sched-dot" style="background:#1b6b36;"></div><div><strong>DOKDA Cleaning</strong> &mdash; Every Thursday &middot; 17:00&ndash;19:00</div></div>
+            <div class="sched-item"><div class="sched-dot" style="background:#b83232;"></div><div><strong>Student Support Services</strong> &mdash; Every Friday after Jumu&rsquo;ah Prayer</div></div>
+            <div class="sched-item"><div class="sched-dot" style="background:#c8860a;"></div><div><strong>Ladies Gathering</strong> &mdash; Every 2nd Sunday &middot; 15:00&ndash;19:00</div></div>
+            <div class="sched-item"><div class="sched-dot" style="background:#1055a0;"></div><div><strong>Bangladeshi Ladies Gathering</strong> &mdash; Every 3rd Saturday of month</div></div>
+            <div class="sched-item"><div class="sched-dot" style="background:#7b3ea8;"></div><div><strong>Bangladeshi Men&rsquo;s Gathering</strong> &mdash; Last Sunday of month &middot; 16:00&ndash;19:00</div></div>
+            <div class="sched-item"><div class="sched-dot" style="background:#e07b00;"></div><div><strong>Kids Session</strong> &mdash; Every Sunday &middot; 14:00&ndash;16:00</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="events-section">
+      <div class="container">
+        <h2 class="section-title">Daily &amp; Weekly Prayers</h2>
+        <div class="event-list reveal">
+          <div class="event-item">
+            <div class="event-date"><div class="event-day"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+            <div class="event-body"><h3>Five Daily Prayers</h3><p>All five daily prayers are held in congregation at DOKDA. Check the homepage for today&rsquo;s prayer times.</p><span class="event-tag">Daily</span></div>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><div class="event-day"><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+            <div class="event-body"><h3>Jumu&rsquo;ah Prayer</h3><p>Weekly Friday prayer. Khutbah begins after Dhuhr adhan. All brothers and sisters are welcome &mdash; please arrive early.</p><span class="event-tag">Weekly</span></div>
+          </div>
+        </div>
+        <div class="reveal" style="background:white;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);max-width:760px;margin:2rem auto 0;text-align:center;border-left:5px solid var(--green);">
+          <h3 style="color:var(--blue-deeper);margin-bottom:0.5rem;">&#128172; Stay Updated on Live Events</h3>
+          <p style="color:var(--text-muted);margin-bottom:1rem;">For upcoming community events, lectures, Quran classes, and gatherings &mdash; join our WhatsApp group.</p>
+          <a href="https://chat.whatsapp.com/JgMg9Bzddik5cZiciEfzmE" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-block;">Join WhatsApp Group &rarr;</a>
+        </div>
+      </div>
+    </section>
+    <section class="announcements-section">
+      <div class="container reveal">
+        <h2 class="section-title">Announcements</h2>
+        <div class="announcement"><div class="announcement-date">6 November 2026 &mdash; After Isha</div><h4>&#127775; Fikr-e-Aakhirat &mdash; A Spiritual Discourse</h4><p>Join us for an inspiring spiritual discourse by <strong>Molana Shaykh Farooq Feroz (DB)</strong>, after Isha prayer at DOKDA, Dieburger Str. 10, Darmstadt.</p></div>
+        <div class="announcement"><div class="announcement-date">2 September 2026 &mdash; After Asar (18:30)</div><h4>Inspiring Lecture by Mawlana Sulaiman Kattani</h4><p>Alhamdulillah, we hosted a short inspiring lecture by <strong>Mawlana Sulaiman Kattani</strong>, one of the most renowned scholars in South Africa. Males only.</p></div>
+        <div class="announcement"><div class="announcement-date">10 June 2026</div><h4>Zakat Al-Fitr &amp; Sadaqah Collections</h4><p>Alhamdulillah, we collected and distributed Zakat Al-Fitr to families in need this Ramadan. JazakAllah Khair to all who contributed.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════ SERVICES ═══════ -->
+  <div id="page-services" class="embedded-page">
+    <div class="page-hero">
+      <h1>Services</h1>
+      <p>Community services available at DOKDA</p>
+      <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+    </div>
+    <section class="services-section">
+      <div class="container">
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon green"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+            <span class="service-badge"><svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> Halal Certified</span>
+            <h3>Halal Meat Order</h3>
+            <p>Order fresh, certified Halal meat through DOKDA. Fill in the order form and we will get back to you with collection details.</p>
+            <a href="https://forms.gle/M4MERdrvMtF2ScNWA" target="_blank" rel="noopener noreferrer" class="btn-service">Place an Order</a>
+            <p class="service-note">You will be contacted after submitting the form.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon blue"><svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="service-badge" style="color:var(--blue-dark);border-color:#b8dff0;">Available at DOKDA</span>
+            <h3>Ehram Available</h3>
+            <p>Ehram (Ihram) cloth is available at DOKDA for brothers preparing for Hajj or Umrah. Come and collect from the centre.</p>
+            <a href="about.html" class="btn-service btn-service-blue">Find Us</a>
+            <p class="service-note">Contact us via WhatsApp to confirm availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════ GUIDES ═══════ -->
+  <div id="page-guides" class="embedded-page">
+    <div class="page-hero">
+      <h1>DOKDA Guides</h1>
+      <p>Community workshops &amp; resources for new students in Darmstadt</p>
+      <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+    </div>
+    <div class="guides-index" style="margin-top:2.5rem;">
+      <h3>Workshop Series</h3>
+      <a href="guides.html#guide-01" class="guide-card"><div class="guide-num">01</div><div class="guide-info"><div class="g-label">Workshop Series &middot; Guide 01</div><div class="g-title">First Steps in Germany</div><div class="g-desc">Housing, health insurance, registration, banking, visa, language and more.</div></div><div class="guide-arrow">&#8595;</div></a>
+      <div class="guide-card coming-soon"><div class="guide-num" style="background:linear-gradient(135deg,#aaa,#888);">02</div><div class="guide-info"><div class="g-label">Workshop Series &middot; Guide 02</div><div class="g-title">University Life in Darmstadt</div><div class="g-desc">Navigating TU Darmstadt, h_da, course selection, exams and student support.</div></div><div class="coming-badge">Coming Soon</div></div>
+      <div class="guide-card coming-soon"><div class="guide-num" style="background:linear-gradient(135deg,#aaa,#888);">03</div><div class="guide-info"><div class="g-label">Workshop Series &middot; Guide 03</div><div class="g-title">Working &amp; Finances in Germany</div><div class="g-desc">Part-time work rules, taxes, stipends, Jobcenter and managing your finances.</div></div><div class="coming-badge">Coming Soon</div></div>
+    </div>
+    <div style="text-align:center;padding:2rem 1rem 3rem;">
+      <a href="guides.html" class="btn-primary">Read Full Guide &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ═══════ MEMBERSHIP ═══════ -->
+  <div id="page-membership" class="embedded-page">
+    <div class="page-hero">
+      <h1>Membership &ndash; Mitgliedschaft</h1>
+      <p>Join the DOKDA community &middot; Werden Sie Teil unserer Gemeinschaft</p>
+      <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+    </div>
+    <section class="membership-section">
+      <div class="container">
+        <h2 class="section-title">How to Join / Wie man beitritt</h2>
+        <div class="steps-grid reveal">
+          <div class="step-card"><div class="step-num">1</div><h3>Fill out the Form</h3><p class="step-de">Formular ausfüllen</p><p>Complete our online membership form &mdash; it only takes a few minutes.<br><br><a href="https://forms.gle/KEttbPnV1sTEhq9M9" target="_blank" rel="noopener noreferrer">Open Membership Form &rarr;</a></p></div>
+          <div class="step-card"><div class="step-num">2</div><h3>Pay Your Contribution</h3><p class="step-de">Beitrag bezahlen</p><p>Transfer your membership fee via PayPal or bank transfer. Any contribution from &euro;5 is welcome.</p></div>
+          <div class="step-card"><div class="step-num">3</div><h3>Welcome to DOKDA!</h3><p class="step-de">Willkommen bei DOKDA!</p><p>Once we receive your form and payment, you&rsquo;ll get a confirmation and become an official member.</p></div>
+        </div>
+        <div class="mem-divider"></div>
+        <h2 class="section-title">Membership Fee / Mitgliedsbeitrag</h2>
+        <div class="fee-banner reveal">
+          <div class="icon-badge badge-green" style="width:60px;height:60px;border-radius:16px;"><svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px;"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <div><div class="fee-amount">from &euro;5 <span>/ month &middot; pro Monat</span></div><div class="fee-note">You decide how much you contribute &mdash; any amount from &euro;5 per month is welcome.</div></div>
+        </div>
+        <h2 class="section-title" style="margin-top:2rem;">Payment Options / Zahlungsmöglichkeiten</h2>
+        <div class="payment-grid reveal">
+          <div class="payment-card"><h3>PayPal</h3><div class="payment-row"><label>Email</label><span>DokdaManagement@gmail.com</span></div><p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Send as &ldquo;Friends &amp; Family&rdquo; and add your name in the note.</p></div>
+          <div class="payment-card"><h3>Bank Transfer / Banküberweisung</h3><div class="payment-row"><label>IBAN</label><span>DE89 5519 0000 0633 2530 18</span></div><div class="payment-row"><label>BIC</label><span>MVBMDE55XXX</span></div><p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Use your name as the payment reference.</p></div>
+        </div>
+        <div class="mem-divider"></div>
+        <h2 class="section-title">Management Team / Vorstand</h2>
+        <div class="mgmt-grid reveal">
+          <div class="mgmt-card"><div class="mgmt-avatar">AQ</div><div><div class="mgmt-name">Ashraf Qureshi</div><div class="mgmt-role">Management</div></div></div>
+          <div class="mgmt-card"><img src="Fahad Ijlal.jpeg" alt="Syed Fahad Ijlal" class="mgmt-avatar mgmt-photo" /><div><div class="mgmt-name">Syed Fahad Ijlal</div><div class="mgmt-role">Management</div></div></div>
+          <div class="mgmt-card"><img src="Faraz Mehmood. Management picture.jpeg" alt="Faraz Mehmood" class="mgmt-avatar mgmt-photo" /><div><div class="mgmt-name">Faraz Mehmood</div><div class="mgmt-role">Management</div></div></div>
+        </div>
+        <div class="mem-cta-block">
+          <h2>Ready to Join? / Bereit beizutreten?</h2>
+          <p>Fill out the form and become part of the DOKDA family today.</p>
+          <a href="https://forms.gle/KEttbPnV1sTEhq9M9" target="_blank" rel="noopener noreferrer" class="btn-member">Apply Now / Jetzt Mitglied werden &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════ ABOUT ═══════ -->
+  <div id="page-about" class="embedded-page">
+    <div class="page-hero">
+      <h1>About DOKDA</h1>
+      <p>Deutsch Orientalischer Kulturverein Darmstadt e.V.</p>
+      <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+    </div>
+    <section class="about-section">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2>Who We Are</h2>
+          <p style="font-family:var(--font-arabic);font-size:1.5rem;font-weight:700;direction:rtl;text-align:center;margin-bottom:0.25rem;color:var(--blue-deeper);">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1614;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</p>
+          <p style="text-align:center;font-style:italic;margin-bottom:1.25rem;">In the Name of Allah, the Most Gracious, the Most Merciful</p>
+          <p>Alhamdulill&#257;h, for more than 10 years, DOKDA has been serving our diverse Muslim community with dedication and love. With Allah&rsquo;s blessings, we have purchased our own worship and community facility in Darmstadt!</p>
+          <div class="donate-card" style="margin-top:1.5rem;border-left:4px solid var(--green);">
+            <h3 style="color:var(--green);">Final Payment Appeal &mdash; &euro;50,000</h3>
+            <p>We still need <strong>&euro;50,000</strong> to complete the final payment on our building.</p>
+            <a href="https://gofund.me/bd02ae953" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:1rem;">Donate on GoFundMe</a>
+          </div>
+          <h2 style="margin-top:2rem;">Facilities</h2>
+          <div class="facilities-list">
+            <span class="facility-badge">Wudu Area</span>
+            <span class="facility-badge">Restrooms</span>
+            <span class="facility-badge">Parking</span>
+            <span class="facility-badge">Wheelchair Access</span>
+            <span class="facility-badge">Sisters&rsquo; Space</span>
+          </div>
+        </div>
+        <div class="contact-card reveal">
+          <h2>Contact &amp; Visit</h2>
+          <div class="contact-row"><span class="icon-badge badge-sm"><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong>Address</strong> Dieburger Str. 10, 64287 Darmstadt-Nord, Germany</div></div>
+          <div class="contact-row"><span class="icon-badge badge-sm badge-green"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><strong>Phone</strong> <a href="tel:+4915753814555">+49 157 53814555</a></div></div>
+          <div class="contact-row"><span class="icon-badge badge-sm"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.5 7.5 10.5 10.5 7.5 16.5 13.5 13.5"/></svg></span><div><strong>Directions</strong> <a href="https://maps.app.goo.gl/KEdS84KEJuu8p2cY8" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="map-section reveal">
+      <div class="container">
+        <h2>Find Us on the Map</h2>
+        <div class="map-embed"><iframe src="https://maps.google.com/maps?q=49.8766282,8.6592487&z=16&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════ DONATE ═══════ -->
+  <div id="page-donate" class="embedded-page">
+    <div class="page-hero">
+      <h1>Support DOKDA</h1>
+      <p>Your generosity keeps our community thriving &mdash; JazakAllah Khair</p>
+      <div class="hero-divider"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,60 480,0 720,20 C960,40 1200,58 1440,24 L1440,60 L0,60 Z" fill="#F3FAFD"/></svg></div>
+    </div>
+    <section style="background:var(--green);color:#fff;padding:1.5rem 1rem;text-align:center;">
+      <div class="container">
+        <h2 style="color:#fff;margin-bottom:0.5rem;">Final Payment Appeal &mdash; &euro;50,000 Needed</h2>
+        <p style="max-width:600px;margin:0 auto 1rem;">We have purchased our own community facility in Darmstadt and need <strong>&euro;50,000</strong> to complete the final payment.</p>
+        <a href="https://gofund.me/bd02ae953" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#fff;color:var(--green);font-weight:700;display:inline-flex;align-items:center;gap:0.5rem;">Donate on GoFundMe</a>
+      </div>
+    </section>
+    <section class="donate-section">
+      <div class="donate-grid">
+        <div class="donate-info reveal">
+          <h2>Why Your Donation Matters</h2>
+          <p>DOKDA relies entirely on the generosity of our community. Your donations fund the day-to-day running of the mosque, our educational programmes, community events, and maintenance of the building.</p>
+          <blockquote>"The example of those who spend their wealth in the way of Allah is like a seed of grain which grows seven spikes; in each spike is a hundred grains."<br><strong>&mdash; Quran 2:261</strong></blockquote>
+          <h2 style="margin-top:2rem;">What Your Donation Supports</h2>
+          <ul class="icon-list">
+            <li><span class="icon-chip"></span> Daily operations &amp; utilities</li>
+            <li><span class="icon-chip"></span> Quran and Islamic education classes</li>
+            <li><span class="icon-chip"></span> Youth and children&rsquo;s programmes</li>
+            <li><span class="icon-chip"></span> Building maintenance and improvements</li>
+            <li><span class="icon-chip"></span> Community events and iftars</li>
+            <li><span class="icon-chip"></span> Zakat and Sadaqah distribution</li>
+          </ul>
+        </div>
+        <div class="donate-methods reveal">
+          <div class="donate-card"><h3>Bank Transfer</h3><address style="margin-top:0.75rem;"><strong>Account Name:</strong> DOKDA e.V.<br><strong>Bank:</strong> Volksbank Darmstadt<br><br><strong>IBAN</strong><br><span style="font-size:1.05rem;font-weight:700;">DE89 5519 0000 0633 2530 18</span><br><br><strong>BIC</strong><br><span style="font-size:1.05rem;font-weight:700;">MVBMDE55XXX</span></address></div>
+          <div class="donate-card"><h3>Cash Donation</h3><p>Cash donations can be made at the mosque at any time. Donation boxes are available at the entrance and after Jumu&rsquo;ah prayer.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="impact-section">
+      <h2>JazakAllah Khair</h2>
+      <p>May Allah bless you and your family for your generosity. Every donation, large or small, is a sadaqah in the way of Allah.</p>
+    </section>
+  </div>
+
   <footer class="footer">
     <div class="footer-grid">
       <!-- Brand col -->
@@ -444,22 +710,82 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Navbar: center on scroll + scrollspy
+    // Navbar: center on scroll
     (function(){
       var navbar = document.querySelector('.navbar');
-      var navLinks = document.querySelectorAll('.nav-links a:not(.btn-donate-nav)');
-      var total = navLinks.length;
-      function onScroll(){
-        var scrolled = window.scrollY > 60;
-        navbar.classList.toggle('scrolled', scrolled);
-        var pct = (document.body.scrollHeight - window.innerHeight) > 0
-          ? window.scrollY / (document.body.scrollHeight - window.innerHeight)
-          : 0;
-        var idx = scrolled ? Math.min(Math.floor(pct * total), total - 1) : 0;
-        navLinks.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
-      }
+      function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 60); }
       window.addEventListener('scroll', onScroll, {passive:true});
       onScroll();
+    })();
+
+    // Scrollspy: highlight nav as embedded pages scroll into view
+    (function(){
+      var map = {
+        'page-events':     'events.html',
+        'page-services':   'services.html',
+        'page-guides':     'guides.html',
+        'page-membership': 'membership.html',
+        'page-about':      'about.html',
+        'page-donate':     'donate.html'
+      };
+      var navLinks = document.querySelectorAll('.nav-links a:not(.btn-donate-nav)');
+      function setActive(href){
+        navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')===href); });
+      }
+      setActive('index.html');
+
+      // Watch homepage hero for "Home"
+      var homeHero = document.querySelector('.hero');
+      if(homeHero) new IntersectionObserver(function(e){ if(e[0].isIntersecting) setActive('index.html'); },{threshold:0.1}).observe(homeHero);
+
+      // Watch each embedded page
+      Object.keys(map).forEach(function(id){
+        var el = document.getElementById(id);
+        if(!el) return;
+        new IntersectionObserver(function(entries){
+          if(entries[0].isIntersecting) setActive(map[id]);
+        },{threshold:0.15}).observe(el);
+      });
+    })();
+
+    // Calendar for embedded events section
+    (function(){
+      if(!document.getElementById('cal-body2')) return;
+      var EVENTS=[
+        {rule:function(d){return d.getDay()===4;},color:'#1b6b36',label:'DOKDA Cleaning',time:'17:00–19:00'},
+        {rule:function(d){return d.getDay()===5;},color:'#b83232',label:'Student Support',time:'After Jumu\'ah'},
+        {rule:function(d){return d.getDay()===0&&Math.ceil(d.getDate()/7)===2;},color:'#c8860a',label:'Ladies Gathering',time:'15:00–19:00'},
+        {rule:function(d){return d.getDay()===6&&Math.ceil(d.getDate()/7)===3;},color:'#1055a0',label:'Bangladeshi Ladies',time:''},
+        {rule:function(d){var n=new Date(d);n.setDate(d.getDate()+7);return d.getDay()===0&&n.getMonth()!==d.getMonth();},color:'#7b3ea8',label:'Bangladeshi Men',time:'16:00–19:00'},
+        {rule:function(d){return d.getDay()===0;},color:'#e07b00',label:'Kids Session',time:'14:00–16:00'}
+      ];
+      var cur=new Date();cur.setDate(1);
+      function render2(){
+        var y=cur.getFullYear(),m=cur.getMonth();
+        document.getElementById('cal-label2').textContent=cur.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+        var first=new Date(y,m,1);var dow=first.getDay();dow=dow===0?6:dow-1;
+        var days=new Date(y,m+1,0).getDate();var today=new Date();var html='';
+        for(var i=0;i<dow;i++)html+='<div class="cal-cell other-month"></div>';
+        for(var d=1;d<=days;d++){
+          var dt=new Date(y,m,d);var evs=EVENTS.filter(function(e){return e.rule(dt);});
+          var isT=today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d;
+          html+='<div class="cal-cell'+(isT?' today':'')+(evs.length?' has-event':'')+'" data-date="'+y+'-'+(m+1)+'-'+d+'"><div class="cell-num">'+d+'</div><div class="cal-dots">'+evs.map(function(e){return'<div class="cal-dot" style="background:'+e.color+';"></div>';}).join('')+'</div></div>';
+        }
+        document.getElementById('cal-body2').innerHTML=html;
+        document.getElementById('cal-detail2').style.display='none';
+        document.querySelectorAll('#cal-body2 .has-event').forEach(function(cell){
+          cell.addEventListener('click',function(){
+            var parts=this.dataset.date.split('-').map(Number);var dt=new Date(parts[0],parts[1]-1,parts[2]);
+            var evs=EVENTS.filter(function(e){return e.rule(dt);});
+            var label=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+            var det=document.getElementById('cal-detail2');det.style.display='block';
+            det.innerHTML='<h4>'+label+'</h4><ul>'+evs.map(function(e){return'<li><span style="color:'+e.color+';font-weight:600;">'+e.label+'</span>'+(e.time?' — '+e.time:'')+'</li>';}).join('')+'</ul>';
+          });
+        });
+      }
+      document.getElementById('cal-prev2').addEventListener('click',function(){cur.setMonth(cur.getMonth()-1);render2();});
+      document.getElementById('cal-next2').addEventListener('click',function(){cur.setMonth(cur.getMonth()+1);render2();});
+      render2();
     })();
 
     // Service Worker
