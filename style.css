@@ -31,7 +31,11 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+  transition: justify-content 0.4s ease;
 }
+.navbar.scrolled { justify-content: center; }
+.navbar.scrolled .nav-logo { opacity: 0; pointer-events: none; position: absolute; left: 2.5rem; transition: opacity 0.3s ease; }
+.nav-logo { transition: opacity 0.3s ease; }
 .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .nav-logo img { height: 48px; width: auto; filter: brightness(0) invert(1); }
 .nav-logo-text { display: flex; flex-direction: column; }
