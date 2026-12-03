@@ -782,7 +782,7 @@
         if(el) sections.push({el:el, href:map[id]});
       });
       function updateActive(){
-        var trigger = window.scrollY + window.innerHeight * 0.35;
+        var trigger = window.scrollY + 120;
         var active = sections[0];
         for(var i=0;i<sections.length;i++){
           if(sections[i].el.offsetTop <= trigger) active = sections[i];
