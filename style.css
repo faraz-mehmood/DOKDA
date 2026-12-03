@@ -1,17 +1,19 @@
 /* ===== PAGE TRANSITION ANIMATIONS ===== */
 @keyframes pageEnter {
-  from { opacity: 0; transform: perspective(1200px) rotateX(6deg) translateY(24px) scale(0.98); }
-  to   { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0)    scale(1);    }
+  0%   { opacity: 0; transform: perspective(1400px) translateZ(-120px) translateX(60px) rotateY(-12deg); }
+  100% { opacity: 1; transform: perspective(1400px) translateZ(0)       translateX(0)    rotateY(0deg);   }
 }
 @keyframes pageExit {
-  from { opacity: 1; transform: perspective(1200px) rotateX(0deg)  translateY(0)    scale(1);    }
-  to   { opacity: 0; transform: perspective(1200px) rotateX(-6deg) translateY(-24px) scale(0.98); }
+  0%   { opacity: 1; transform: perspective(1400px) translateZ(0)        translateX(0)     rotateY(0deg);  }
+  100% { opacity: 0; transform: perspective(1400px) translateZ(-120px)   translateX(-60px) rotateY(12deg); }
 }
+html { perspective: 1400px; }
 body {
-  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-style: preserve-3d;
+  animation: pageEnter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 body.page-exit {
-  animation: pageExit 0.3s cubic-bezier(0.55, 0, 1, 0.45) both;
+  animation: pageExit 0.28s cubic-bezier(0.55, 0, 1, 0.45) both;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
