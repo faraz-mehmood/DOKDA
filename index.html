@@ -302,6 +302,14 @@
     </div>
   </section>
 
+  <!-- Sub-page sections loaded dynamically -->
+  <div id="subpage-events" class="subpage-section" data-page="events.html"></div>
+  <div id="subpage-services" class="subpage-section" data-page="services.html"></div>
+  <div id="subpage-guides" class="subpage-section" data-page="guides.html"></div>
+  <div id="subpage-membership" class="subpage-section" data-page="membership.html"></div>
+  <div id="subpage-about" class="subpage-section" data-page="about.html"></div>
+  <div id="subpage-donate" class="subpage-section" data-page="donate.html"></div>
+
   <footer class="footer">
     <div class="footer-grid">
       <!-- Brand col -->
@@ -444,22 +452,73 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Navbar: center on scroll + progressive scrollspy
+    // Navbar: center on scroll
     (function(){
       var navbar = document.querySelector('.navbar');
-      var navLinks = document.querySelectorAll('.nav-links a:not(.btn-donate-nav)');
-      var total = navLinks.length;
-      function onScroll(){
-        var scrolled = window.scrollY > 60;
-        navbar.classList.toggle('scrolled', scrolled);
-        var pct = (document.body.scrollHeight - window.innerHeight) > 0
-          ? window.scrollY / (document.body.scrollHeight - window.innerHeight)
-          : 0;
-        var idx = scrolled ? Math.min(Math.floor(pct * total), total - 1) : 0;
-        navLinks.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
-      }
+      function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 60); }
       window.addEventListener('scroll', onScroll, {passive:true});
       onScroll();
+    })();
+
+    // Load sub-pages inline and scrollspy nav
+    (function(){
+      var pages = [
+        {id:'subpage-events',   href:'events.html'},
+        {id:'subpage-services', href:'services.html'},
+        {id:'subpage-guides',   href:'guides.html'},
+        {id:'subpage-membership',href:'membership.html'},
+        {id:'subpage-about',    href:'about.html'},
+        {id:'subpage-donate',   href:'donate.html'}
+      ];
+
+      // Map href → nav link
+      var navLinks = document.querySelectorAll('.nav-links a:not(.btn-donate-nav)');
+      function setActive(href){
+        navLinks.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === href);
+        });
+      }
+      // Home active by default
+      setActive('index.html');
+
+      // IntersectionObserver to highlight nav as sections enter view
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            var href = e.target.dataset.page;
+            if(href) setActive(href);
+          }
+        });
+      }, {threshold: 0.15});
+
+      // Also watch the homepage content itself for "Home"
+      var homeSection = document.querySelector('main > section');
+      if(homeSection){
+        var homeIo = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if(e.isIntersecting) setActive('index.html'); });
+        }, {threshold: 0.1});
+        homeIo.observe(homeSection);
+      }
+
+      // Fetch and inject each sub-page's main content
+      pages.forEach(function(p){
+        var el = document.getElementById(p.id);
+        if(!el) return;
+        el.dataset.page = p.href;
+        fetch(p.href)
+          .then(function(r){ return r.text(); })
+          .then(function(html){
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var main = doc.querySelector('main');
+            if(main){
+              // Remove any inner nav/footer that might be in main
+              el.innerHTML = main.innerHTML;
+              // Re-run scripts inside the loaded content (prayer times etc won't re-init, that's fine)
+            }
+            io.observe(el);
+          })
+          .catch(function(){});
+      });
     })();
 
     // Service Worker
