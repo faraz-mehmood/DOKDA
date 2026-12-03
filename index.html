@@ -65,8 +65,12 @@
   <meta name="apple-mobile-web-app-title" content="DOKDA" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
+    /* Embedded section layout */
+    .calendar-section{padding:2.5rem 1.5rem;background:#fff;}
+    .events-section{padding:2.5rem 1.5rem;background:#f7fbff;}
+    .announcements-section{background:#fff;padding:2.5rem 1.5rem;}
     /* Calendar styles for embedded events section */
-    .cal-wrap{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;max-width:780px;margin:0 auto;}
+    .cal-wrap{background:#fff;border-radius:var(--radius);box-shadow:0 4px 24px rgba(8,85,115,0.10);border:1px solid rgba(26,171,220,0.2);padding:1.5rem;max-width:780px;margin:0 auto;}
     .cal-legend{display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;font-size:0.8rem;color:var(--text-muted);margin-bottom:1.2rem;align-items:center;}
     .leg-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;flex-shrink:0;}
     .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
