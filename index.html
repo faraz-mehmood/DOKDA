@@ -509,15 +509,22 @@
           .then(function(r){ return r.text(); })
           .then(function(html){
             var doc = new DOMParser().parseFromString(html, 'text/html');
-            var main = doc.querySelector('main');
-            if(main){
-              // Remove any inner nav/footer that might be in main
-              el.innerHTML = main.innerHTML;
-              // Re-run scripts inside the loaded content (prayer times etc won't re-init, that's fine)
+            // Pages have no <main> — collect all <section> elements (skip nav/footer)
+            var sections = doc.querySelectorAll('body > section, body > div > section, section');
+            var out = '';
+            sections.forEach(function(s){ out += s.outerHTML; });
+            if(!out){
+              // fallback: grab body, strip nav/footer/scripts
+              var body = doc.body.cloneNode(true);
+              ['nav','footer','script','style','#install-banner','#ios-modal'].forEach(function(sel){
+                body.querySelectorAll(sel).forEach(function(n){ n.remove(); });
+              });
+              out = body.innerHTML;
             }
+            el.innerHTML = out;
             io.observe(el);
           })
-          .catch(function(){});
+          .catch(function(e){ el.innerHTML = ''; });
       });
     })();
 
