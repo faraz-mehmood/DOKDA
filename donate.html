@@ -197,6 +197,7 @@
       });
     })();
   </script>
+<script>(function(){var c=document.createElement('div');c.id='page-curtain';c.innerHTML='<div class="c-panel"></div><div class="c-panel"></div><div class="c-panel"></div>';document.body.appendChild(c);if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');c.querySelectorAll('.c-panel').forEach(function(p){p.style.cssText='transform:translateY(0);transition:none';});requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('out');});});}document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||a.target==='_blank'||/^(mailto:|tel:|#|javascript:)/.test(a.getAttribute('href'))||a.href===location.href)return;e.preventDefault();var h=a.href;c.classList.add('in');sessionStorage.setItem('pt','1');setTimeout(function(){location.href=h;},650);});})();</script>
 </body>
 </html>
 
