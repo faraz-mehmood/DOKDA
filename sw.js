@@ -34,26 +34,40 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Fetch — serve from cache first, fall back to network, update cache in background
+// Fetch — network first for HTML, cache first for everything else
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  // Don't cache external APIs (prayer times, QR codes)
   if (!url.origin.includes('dokda.org') && url.hostname !== 'localhost' && !url.href.startsWith('file:')) {
     return;
   }
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      const network = fetch(e.request).then(res => {
+  const isHTML = e.request.headers.get('accept')?.includes('text/html') || url.pathname.endsWith('.html') || url.pathname === '/';
+  if (isHTML) {
+    // Network first for HTML so users always get fresh pages
+    e.respondWith(
+      fetch(e.request).then(res => {
         if (res.ok) {
           const clone = res.clone();
           caches.open(CACHE).then(c => c.put(e.request, clone));
         }
         return res;
-      });
-      return cached || network;
-    })
-  );
+      }).catch(() => caches.match(e.request))
+    );
+  } else {
+    // Cache first for assets (images, CSS, JS)
+    e.respondWith(
+      caches.match(e.request).then(cached => {
+        const network = fetch(e.request).then(res => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE).then(c => c.put(e.request, clone));
+          }
+          return res;
+        });
+        return cached || network;
+      })
+    );
+  }
 });
 
 // Push notifications
