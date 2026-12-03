@@ -33,7 +33,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
   box-shadow: 0 2px 24px rgba(0,0,0,0.3);
   transition: justify-content 0.4s ease;
 }
-.navbar.scrolled { justify-content: center; }
+.navbar.scrolled { justify-content: space-between; }
 
 /* Embedded page sections */
 .embedded-page { border-top: 4px solid rgba(10,109,153,0.2); }
@@ -43,7 +43,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
 .embedded-page .page-hero .hero-divider { display:block; margin-top:1.5rem; }
 .embedded-page .page-hero .hero-divider svg { display:block; width:100%; height:40px; }
 
-.navbar.scrolled .nav-logo { opacity: 0; pointer-events: none; position: absolute; left: 2.5rem; transition: opacity 0.3s ease; }
+.navbar.scrolled .nav-logo { opacity: 1; pointer-events: auto; }
 .nav-logo { transition: opacity 0.3s ease; }
 .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .nav-logo img { height: 48px; width: auto; filter: brightness(0) invert(1); }
