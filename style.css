@@ -6,20 +6,23 @@
   pointer-events: none;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 #page-curtain .c-panel {
   flex: 1;
   background: #085573;
-  transform: translateY(100%);
+  transform: translateY(100vh);
   transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
 }
-#page-curtain .c-panel:nth-child(2) { transition-delay: 0.04s; }
-#page-curtain .c-panel:nth-child(3) { transition-delay: 0.08s; }
-#page-curtain.in .c-panel   { transform: translateY(0); }
-#page-curtain.out .c-panel  { transform: translateY(-100%); transition-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
-#page-curtain.out .c-panel:nth-child(1) { transition-delay: 0.08s; }
-#page-curtain.out .c-panel:nth-child(2) { transition-delay: 0.04s; }
-#page-curtain.out .c-panel:nth-child(3) { transition-delay: 0s; }
+#page-curtain .c-panel:nth-child(2) { transition-delay: 0.06s; }
+#page-curtain .c-panel:nth-child(3) { transition-delay: 0.12s; }
+#page-curtain.in .c-panel    { transform: translateY(0); }
+#page-curtain.covered .c-panel { transform: translateY(0); transition: none !important; }
+#page-curtain.out .c-panel   { transform: translateY(-100vh); }
+#page-curtain.out .c-panel:nth-child(1) { transition-delay: 0s; }
+#page-curtain.out .c-panel:nth-child(2) { transition-delay: 0.06s; }
+#page-curtain.out .c-panel:nth-child(3) { transition-delay: 0.12s; }
 @media (prefers-reduced-motion: reduce) { #page-curtain { display: none; } }
 
 /* ===== RESET & BASE ===== */
