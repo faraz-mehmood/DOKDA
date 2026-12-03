@@ -677,3 +677,7 @@ a, button { transition: all 0.3s ease; }
 @media (max-width: 480px) {
   .gallery-grid { grid-template-columns: 1fr; }
 }
+
+/* Force embedded section content visible — overrides reveal animation */
+.embedded-page .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+.embedded-page .reveal .card,.embedded-page .reveal .mgmt-card{opacity:1!important;transform:none!important;}

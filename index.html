@@ -832,9 +832,19 @@
       render2();
     })();
 
-    // Service Worker
+    // Service Worker — force update check and reload when new SW takes control
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').then(function(reg) {
+        reg.update(); // check for new SW on every page load
+        reg.addEventListener('updatefound', function() {
+          var newWorker = reg.installing;
+          newWorker.addEventListener('statechange', function() {
+            if (newWorker.state === 'activated') {
+              window.location.reload(); // reload to get fresh HTML
+            }
+          });
+        });
+      }).catch(function(){});
     }
 
     // PWA Install Banner — Android + iOS
