@@ -35,9 +35,6 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(
 }
 .navbar.scrolled { justify-content: center; }
 
-/* Sub-page sections embedded in homepage */
-.subpage-section { border-top: 3px solid rgba(10,109,153,0.15); min-height: 200px; }
-.subpage-loading { text-align: center; padding: 4rem; color: var(--blue-mid, #0a6d99); font-size: 1rem; opacity: 0.6; }
 .navbar.scrolled .nav-logo { opacity: 0; pointer-events: none; position: absolute; left: 2.5rem; transition: opacity 0.3s ease; }
 .nav-logo { transition: opacity 0.3s ease; }
 .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
