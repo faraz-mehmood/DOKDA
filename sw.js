@@ -1,4 +1,4 @@
-const CACHE = 'dokda-v7';
+const CACHE = 'dokda-v8';
 const ASSETS = [
   '/',
   '/index.html',
